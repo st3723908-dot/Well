@@ -1,0 +1,2101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+<Meta name="ExplicitAutoJoints">true</Meta>
+<Item class="Workspace" referent="RBX0000001C">
+<Properties>
+<string name="Name">Workspace</string>
+</Properties>
+</Item>
+<Item class="Lighting" referent="RBX0000001D">
+<Properties>
+<float name="Brightness">2.5</float>
+<Color3 name="Ambient"><R>0.2</R><G>0.2</G><B>0.2</B></Color3>
+<Color3 name="OutdoorAmbient"><R>0.4</R><G>0.4</G><B>0.4</B></Color3>
+<string name="TimeOfDay">14:00:00</string>
+</Properties>
+</Item>
+<Item class="SoundService" referent="RBX0000001E">
+<Properties>
+<string name="Name">SoundService</string>
+</Properties>
+</Item>
+<Item class="ReplicatedStorage" referent="RBX0000000E">
+<Item class="Folder" referent="RBX0000000A">
+<Properties>
+<string name="Name">Remotes</string>
+</Properties>
+<Item class="RemoteEvent" referent="RBX00000001">
+<Properties>
+<string name="Name">FireWeapon</string>
+</Properties>
+</Item>
+<Item class="RemoteEvent" referent="RBX00000002">
+<Properties>
+<string name="Name">ReloadWeapon</string>
+</Properties>
+</Item>
+<Item class="RemoteEvent" referent="RBX00000003">
+<Properties>
+<string name="Name">RequestAmmo</string>
+</Properties>
+</Item>
+<Item class="RemoteEvent" referent="RBX00000004">
+<Properties>
+<string name="Name">AmmoUpdate</string>
+</Properties>
+</Item>
+<Item class="RemoteEvent" referent="RBX00000005">
+<Properties>
+<string name="Name">CashUpdate</string>
+</Properties>
+</Item>
+<Item class="RemoteEvent" referent="RBX00000006">
+<Properties>
+<string name="Name">Notify</string>
+</Properties>
+</Item>
+<Item class="RemoteEvent" referent="RBX00000007">
+<Properties>
+<string name="Name">WeaponHitEffect</string>
+</Properties>
+</Item>
+<Item class="RemoteEvent" referent="RBX00000008">
+<Properties>
+<string name="Name">BuyShopItem</string>
+</Properties>
+</Item>
+<Item class="RemoteEvent" referent="RBX00000009">
+<Properties>
+<string name="Name">DataReady</string>
+</Properties>
+</Item>
+</Item>
+<Item class="Folder" referent="RBX0000000D">
+<Properties>
+<string name="Name">Modules</string>
+</Properties>
+<Item class="ModuleScript" referent="RBX0000000B">
+<Properties>
+<string name="Name">Config</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- Config.lua
+-- Single source of truth for weapons, monetization, and sounds.
+-- Shared by server and client (ReplicatedStorage = visible to both).
+
+export type WeaponConfig = {
+	DisplayName: string,
+	Damage: number,
+	Pellets: number?, -- for shotgun-style multi-hit weapons
+	FireRate: number, -- seconds between shots
+	MagSize: number,
+	ReloadTime: number,
+	ProjectileSpeed: number,
+	Range: number,
+	Price: number, -- in-game Cash price (0 = starter weapon, free)
+	Color: Color3,
+}
+
+local Config = {}
+
+local weapons: { [string]: WeaponConfig } = {
+	KetchupBlaster = {
+		DisplayName = "Ketchup Blaster",
+		Damage = 18,
+		FireRate = 0.25,
+		MagSize = 12,
+		ReloadTime = 1.6,
+		ProjectileSpeed = 250,
+		Range = 300,
+		Price = 0,
+		Color = Color3.fromRGB(170, 0, 0),
+	},
+	MustardMinigun = {
+		DisplayName = "Mustard Minigun",
+		Damage = 9,
+		FireRate = 0.09,
+		MagSize = 40,
+		ReloadTime = 2.4,
+		ProjectileSpeed = 280,
+		Range = 280,
+		Price = 500,
+		Color = Color3.fromRGB(230, 200, 40),
+	},
+	PepperShotgun = {
+		DisplayName = "Pepper Shotgun",
+		Damage = 12,
+		Pellets = 6,
+		FireRate = 0.8,
+		MagSize = 6,
+		ReloadTime = 2.0,
+		ProjectileSpeed = 220,
+		Range = 150,
+		Price = 900,
+		Color = Color3.fromRGB(40, 40, 40),
+	},
+}
+Config.Weapons = weapons
+
+-- Order weapons appear in the shop UI.
+Config.WeaponOrder = { "KetchupBlaster", "MustardMinigun", "PepperShotgun" }
+
+-- =========================================================================
+-- MONETIZATION — REPLACE THE 0s BELOW WITH YOUR OWN IDS.
+-- Create these in the Creator Dashboard (creator.roblox.com) for YOUR
+-- published place, then paste the numeric IDs in here. An Id of 0 is
+-- treated as "not configured yet" and the shop button will say so instead
+-- of silently failing.
+-- =========================================================================
+Config.Gamepasses = {
+	VIP = {
+		Id = 0, -- <-- PUT YOUR GAME PASS ID HERE
+		Name = "VIP",
+		Description = "Purple VIP name tag + exclusive splat trail effect.",
+	},
+	DoubleCash = {
+		Id = 0, -- <-- PUT YOUR GAME PASS ID HERE
+		Name = "Double Cash",
+		Description = "Earn 2x Cash from every elimination, permanently.",
+	},
+	FastReload = {
+		Id = 0, -- <-- PUT YOUR GAME PASS ID HERE
+		Name = "Speedy Chef",
+		Description = "All weapons reload 30% faster.",
+	},
+}
+
+Config.DeveloperProducts = {
+	Cash500 = { Id = 0, Name = "500 Cash", Grant = 500 },
+	Cash1500 = { Id = 0, Name = "1,500 Cash", Grant = 1500 },
+	Cash5000 = { Id = 0, Name = "5,000 Cash", Grant = 5000 },
+}
+
+-- =========================================================================
+-- SOUNDS
+-- The entries below using "rbxasset://" are sounds that ship inside the
+-- Roblox client itself — they are guaranteed to exist and need no catalog
+-- lookup or licensing check. The three marked TODO are genuine weapon/food
+-- sounds that I cannot responsibly fabricate IDs for (third-party "sound ID
+-- lists" are frequently dead or mislabeled since Roblox's 2022 audio
+-- privacy changes). Pick real ones yourself in under a minute:
+--   Studio > View > Toolbox > Creator Store > Audio tab > search
+--   "cartoon squirt" / "splat" / "foam blaster" > right-click > Copy Asset ID
+-- and paste the number in place of the 0.
+-- =========================================================================
+Config.Sounds = {
+	UIClick = "rbxasset://sounds/button.wav",
+	UIHover = "rbxasset://sounds/switch3.wav",
+	Splat = "rbxasset://sounds/impact_water.mp3",
+	OutOfAmmo = "rbxasset://sounds/electronicpingshort.wav",
+
+	Shoot = "rbxassetid://0", -- TODO: replace with a real catalog sound id
+	Reload = "rbxassetid://0", -- TODO: replace with a real catalog sound id
+}
+
+Config.StartingCash = 100
+Config.DoubleCashMultiplier = 2
+Config.FastReloadMultiplier = 0.7 -- 30% faster = 70% of normal reload time
+
+return Config
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX0000000C">
+<Properties>
+<string name="Name">ApexMotion</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- ApexMotion.lua
+-- A lightweight, procedural animation layer for R6 characters.
+--
+-- WHY PROCEDURAL INSTEAD OF AN UPLOADED ANIMATION ASSET:
+-- A real keyframed Animation asset has to be authored and published through
+-- Roblox Studio's Animation Editor and given its own AssetId — that upload
+-- step can only happen inside Studio with your account, I cannot create or
+-- host one for you. What I can do is manipulate the R6 rig's Motor6D joints
+-- directly at runtime, which is a legitimate, widely-used technique and
+-- gives weighted, eased motion without needing an asset id.
+--
+-- HOW IT STAYS SAFE TO USE ALONGSIDE THE DEFAULT WALK/IDLE ANIMATIONS:
+-- Roblox composes a joint's final pose as:
+--   Part1.CFrame = Part0.CFrame * C0 * Transform * C1:Inverse()
+-- The default Animate script only ever touches `Transform` (via the
+-- Animator). This module only ever touches `C0`, and always restores the
+-- ORIGINAL C0 it found when it started, so it adds a brief offset on top of
+-- whatever the walk/idle animation is doing rather than fighting it.
+
+local TweenService = game:GetService("TweenService")
+
+local ApexMotion = {}
+
+local function getMotor(character: Model, name: string): Motor6D?
+	local torso = character:FindFirstChild("Torso")
+	if not torso then
+		return nil
+	end
+	local motor = torso:FindFirstChild(name)
+	if motor and motor:IsA("Motor6D") then
+		return motor
+	end
+	return nil
+end
+
+-- Tracks in-flight tweens per motor so overlapping fires don't fight.
+local activeTweens: { [Motor6D]: Tween } = {}
+
+local function safeTween(motor: Motor6D, goalC0: CFrame, time: number, style: Enum.EasingStyle, dir: Enum.EasingDirection)
+	local existing = activeTweens[motor]
+	if existing then
+		existing:Cancel()
+	end
+	local tween = TweenService:Create(motor, TweenInfo.new(time, style, dir), { C0 = goalC0 })
+	activeTweens[motor] = tween
+	tween:Play()
+	return tween
+end
+
+-- Quick recoil "kick" on the firing arm: anticipation-free snap back,
+-- followed by a slower eased return (classic weapon-recoil timing).
+function ApexMotion.PlayRecoil(character: Model, intensity: number?)
+	local shoulder = getMotor(character, "Right Shoulder")
+	if not shoulder then
+		return
+	end
+	local amount = intensity or 1
+	local restC0 = shoulder.C0
+	local kickC0 = restC0 * CFrame.Angles(math.rad(-18 * amount), 0, math.rad(-6 * amount))
+
+	-- Snap out fast (impact), then settle back smoothly (follow-through).
+	safeTween(shoulder, kickC0, 0.045, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	task.delay(0.045, function()
+		if shoulder.Parent then
+			safeTween(shoulder, restC0, 0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+		end
+	end)
+end
+
+-- Full reload gesture: both arms tuck toward the chest (checking the "mag"),
+-- a small shake, then return to rest — timed to match the weapon's
+-- configured reload duration so it never looks cut off or stuck.
+function ApexMotion.PlayReload(character: Model, duration: number)
+	local rightShoulder = getMotor(character, "Right Shoulder")
+	local leftShoulder = getMotor(character, "Left Shoulder")
+	if not rightShoulder or not leftShoulder then
+		return
+	end
+
+	local rRest, lRest = rightShoulder.C0, leftShoulder.C0
+	local rTuck = rRest * CFrame.Angles(math.rad(-70), 0, math.rad(10))
+	local lTuck = lRest * CFrame.Angles(math.rad(-55), 0, math.rad(-15))
+
+	local tuckTime = math.clamp(duration * 0.35, 0.12, 0.6)
+	local holdAndReturnTime = math.max(duration - tuckTime, 0.15)
+
+	safeTween(rightShoulder, rTuck, tuckTime, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+	safeTween(leftShoulder, lTuck, tuckTime, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+
+	task.delay(tuckTime, function()
+		if rightShoulder.Parent then
+			safeTween(rightShoulder, rRest, holdAndReturnTime, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+		end
+		if leftShoulder.Parent then
+			safeTween(leftShoulder, lRest, holdAndReturnTime, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+		end
+	end)
+end
+
+return ApexMotion
+]]></ProtectedString>
+</Properties>
+</Item>
+</Item>
+</Item>
+<Item class="ServerStorage" referent="RBX00000010">
+<Item class="Folder" referent="RBX0000000F">
+<Properties>
+<string name="Name">Tools</string>
+</Properties>
+
+</Item>
+</Item>
+<Item class="ServerScriptService" referent="RBX00000011">
+<Item class="ModuleScript" referent="RBX00000012">
+<Properties>
+<string name="Name">DataManager</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- DataManager.lua (ModuleScript, lives in ServerScriptService -> never
+-- replicates to clients, so currency/ownership logic can't be read or
+-- spoofed from the client).
+
+local DataStoreService = game:GetService("DataStoreService")
+local Players = game:GetService("Players")
+local Config = require(game:GetService("ReplicatedStorage").Modules.Config)
+
+local STORE_NAME = "FoodShooterData_v1" -- bump the _v1 suffix if you ever
+-- change the shape of SavedData below in a way that breaks old saves.
+
+local store = DataStoreService:GetDataStore(STORE_NAME)
+
+export type SavedData = {
+	Cash: number,
+	Kills: number,
+	Deaths: number,
+	OwnedWeapons: { [string]: boolean },
+}
+
+local DataManager = {}
+
+-- userId -> SavedData, only for players currently in-game.
+local cache: { [number]: SavedData } = {}
+-- userId -> true while a save is already in flight, to avoid overlapping
+-- writes to the same key.
+local saving: { [number]: boolean } = {}
+
+local function defaultData(): SavedData
+	return {
+		Cash = Config.StartingCash,
+		Kills = 0,
+		Deaths = 0,
+		OwnedWeapons = { KetchupBlaster = true },
+	}
+end
+
+local function sanitize(raw: any): SavedData
+	-- Defends against corrupted/partial saves instead of trusting the blob.
+	if type(raw) ~= "table" then
+		return defaultData()
+	end
+	local data = defaultData()
+	if type(raw.Cash) == "number" and raw.Cash >= 0 then
+		data.Cash = raw.Cash
+	end
+	if type(raw.Kills) == "number" and raw.Kills >= 0 then
+		data.Kills = raw.Kills
+	end
+	if type(raw.Deaths) == "number" and raw.Deaths >= 0 then
+		data.Deaths = raw.Deaths
+	end
+	if type(raw.OwnedWeapons) == "table" then
+		for weaponKey in pairs(raw.OwnedWeapons) do
+			if Config.Weapons[weaponKey] then
+				data.OwnedWeapons[weaponKey] = true
+			end
+		end
+	end
+	return data
+end
+
+-- Loads a player's data with retries, builds their leaderstats, and caches
+-- the result. Never overwrites a successful prior save with defaults —
+-- if every retry fails we keep the player in a clearly-marked "unsaved"
+-- state rather than silently resetting their progress.
+function DataManager.Init(player: Player)
+	local key = "Player_" .. player.UserId
+	local loaded: SavedData? = nil
+	local lastErr: string? = nil
+
+	for attempt = 1, 3 do
+		local ok, result = pcall(function()
+			return store:GetAsync(key)
+		end)
+		if ok then
+			loaded = sanitize(result)
+			break
+		else
+			lastErr = tostring(result)
+			task.wait(attempt) -- simple backoff
+		end
+	end
+
+	if not loaded then
+		warn(("[DataManager] Failed to load data for %s after 3 attempts: %s. " ..
+			"Using a temporary session-only profile so the player isn't blocked; " ..
+			"their progress THIS SESSION will not be saved to avoid overwriting " ..
+			"their real save with defaults."):format(player.Name, tostring(lastErr)))
+		loaded = defaultData()
+		player:SetAttribute("DataLoadFailed", true)
+	end
+
+	cache[player.UserId] = loaded
+
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
+
+	local cash = Instance.new("IntValue")
+	cash.Name = "Cash"
+	cash.Value = loaded.Cash
+	cash.Parent = leaderstats
+
+	local kills = Instance.new("IntValue")
+	kills.Name = "Kills"
+	kills.Value = loaded.Kills
+	kills.Parent = leaderstats
+
+	local deaths = Instance.new("IntValue")
+	deaths.Name = "Deaths"
+	deaths.Value = loaded.Deaths
+	deaths.Parent = leaderstats
+end
+
+function DataManager.Get(player: Player): SavedData?
+	return cache[player.UserId]
+end
+
+local function syncLeaderstat(player: Player, statName: string, value: number)
+	local leaderstats = player:FindFirstChild("leaderstats")
+	local stat = leaderstats and leaderstats:FindFirstChild(statName)
+	if stat and stat:IsA("IntValue") then
+		stat.Value = value
+	end
+end
+
+function DataManager.AddCash(player: Player, amount: number)
+	local data = cache[player.UserId]
+	if not data then
+		return
+	end
+	data.Cash = math.max(0, data.Cash + amount)
+	syncLeaderstat(player, "Cash", data.Cash)
+end
+
+function DataManager.TrySpendCash(player: Player, amount: number): boolean
+	local data = cache[player.UserId]
+	if not data or data.Cash < amount then
+		return false
+	end
+	data.Cash -= amount
+	syncLeaderstat(player, "Cash", data.Cash)
+	return true
+end
+
+function DataManager.AddKill(player: Player)
+	local data = cache[player.UserId]
+	if not data then
+		return
+	end
+	data.Kills += 1
+	syncLeaderstat(player, "Kills", data.Kills)
+end
+
+function DataManager.AddDeath(player: Player)
+	local data = cache[player.UserId]
+	if not data then
+		return
+	end
+	data.Deaths += 1
+	syncLeaderstat(player, "Deaths", data.Deaths)
+end
+
+function DataManager.OwnsWeapon(player: Player, weaponKey: string): boolean
+	local data = cache[player.UserId]
+	return data ~= nil and data.OwnedWeapons[weaponKey] == true
+end
+
+function DataManager.GrantWeapon(player: Player, weaponKey: string)
+	local data = cache[player.UserId]
+	if data then
+		data.OwnedWeapons[weaponKey] = true
+	end
+end
+
+-- Saves once, with retries. Safe to call multiple times concurrently for
+-- the same player (guarded by `saving`).
+function DataManager.Save(player: Player)
+	local userId = player.UserId
+	local data = cache[userId]
+	if not data or saving[userId] then
+		return
+	end
+	if player:GetAttribute("DataLoadFailed") then
+		-- Refuse to save a session-only fallback profile over a real save.
+		return
+	end
+
+	saving[userId] = true
+	local key = "Player_" .. userId
+	local snapshot = {
+		Cash = data.Cash,
+		Kills = data.Kills,
+		Deaths = data.Deaths,
+		OwnedWeapons = data.OwnedWeapons,
+	}
+
+	local lastErr: string? = nil
+	for attempt = 1, 3 do
+		local ok, err = pcall(function()
+			store:SetAsync(key, snapshot)
+		end)
+		if ok then
+			saving[userId] = false
+			return
+		end
+		lastErr = tostring(err)
+		task.wait(attempt)
+	end
+
+	warn(("[DataManager] FAILED to save data for %s after 3 attempts: %s"):format(player.Name, tostring(lastErr)))
+	saving[userId] = false
+end
+
+function DataManager.Release(player: Player)
+	-- Called after the final save on PlayerRemoving so we don't leak memory
+	-- for players who have left.
+	cache[player.UserId] = nil
+end
+
+return DataManager
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX00000013">
+<Properties>
+<string name="Name">Monetization</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- Monetization.lua (ModuleScript)
+-- Wraps MarketplaceService: gamepass ownership checks (with caching),
+-- developer product purchases via ProcessReceipt, and purchase prompts.
+-- require() this once; it wires up its MarketplaceService connections the
+-- first time it loads and is safe to require again from other scripts.
+
+local MarketplaceService = game:GetService("MarketplaceService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Config = require(ReplicatedStorage.Modules.Config)
+local DataManager = require(script.Parent.DataManager)
+
+local Monetization = {}
+
+-- userId -> { [passId]: boolean }
+local ownershipCache: { [number]: { [number]: boolean } } = {}
+
+function Monetization.OwnsGamepass(player: Player, passId: number): boolean
+	if passId == 0 then
+		return false -- not configured yet
+	end
+	local userCache = ownershipCache[player.UserId]
+	if userCache and userCache[passId] ~= nil then
+		return userCache[passId]
+	end
+
+	local ok, owns = pcall(function()
+		return MarketplaceService:UserOwnsGamePassAsync(player.UserId, passId)
+	end)
+
+	if not ok then
+		warn(("[Monetization] UserOwnsGamePassAsync failed for %s / pass %d: %s"):format(
+			player.Name, passId, tostring(owns)))
+		return false -- fail closed: don't grant a perk we couldn't verify
+	end
+
+	ownershipCache[player.UserId] = ownershipCache[player.UserId] or {}
+	ownershipCache[player.UserId][passId] = owns
+	return owns
+end
+
+function Monetization.OwnsDoubleCash(player: Player): boolean
+	return Monetization.OwnsGamepass(player, Config.Gamepasses.DoubleCash.Id)
+end
+
+function Monetization.OwnsFastReload(player: Player): boolean
+	return Monetization.OwnsGamepass(player, Config.Gamepasses.FastReload.Id)
+end
+
+function Monetization.OwnsVIP(player: Player): boolean
+	return Monetization.OwnsGamepass(player, Config.Gamepasses.VIP.Id)
+end
+
+Players.PlayerRemoving:Connect(function(player)
+	ownershipCache[player.UserId] = nil
+end)
+
+-- Refresh the cache immediately after a successful purchase so the perk
+-- applies without requiring a rejoin.
+MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, passId, wasPurchased)
+	if wasPurchased then
+		ownershipCache[player.UserId] = ownershipCache[player.UserId] or {}
+		ownershipCache[player.UserId][passId] = true
+	end
+end)
+
+-- Map developer product id -> grant amount, built from Config so adding a
+-- new product to Config.DeveloperProducts is enough (no code change here).
+local productGrants: { [number]: number } = {}
+for _, product in pairs(Config.DeveloperProducts) do
+	if product.Id ~= 0 then
+		productGrants[product.Id] = product.Grant
+	end
+end
+
+-- IMPORTANT PRODUCTION NOTE: for a live game, receipts should also be
+-- logged (e.g. in a dedicated DataStore keyed by PurchaseId) so a retried
+-- receipt after a mid-grant server crash can't be double-counted. This
+-- implementation grants once per ProcessReceipt call, which is correct for
+-- the common case; add idempotency logging before shipping a high-traffic
+-- game with this as-is.
+MarketplaceService.ProcessReceipt = function(receiptInfo)
+	local player = Players:GetPlayerByUserId(receiptInfo.PlayerId)
+	if not player then
+		-- Player left before we could grant it; Roblox will retry later.
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+
+	local grant = productGrants[receiptInfo.ProductId]
+	if not grant then
+		warn("[Monetization] Received receipt for unconfigured ProductId: " .. tostring(receiptInfo.ProductId))
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+
+	-- Make sure their data actually loaded before crediting Cash to it.
+	if not DataManager.Get(player) then
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+
+	DataManager.AddCash(player, grant)
+	return Enum.ProductPurchaseDecision.PurchaseGranted
+end
+
+return Monetization
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="Script" referent="RBX00000014">
+<Properties>
+<string name="Name">ToolBuilder</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- ToolBuilder.server.lua
+-- Procedurally constructs the weapon Tool models from primitive parts (no
+-- MeshPart asset IDs required, so nothing here depends on an asset that
+-- might not exist). Runs once at server start, before any player joins,
+-- and stores the finished tools in ServerStorage.Tools for GameServer to
+-- clone into backpacks.
+--
+-- NOTE ON GRIP: Tool.Grip positions are set to reasonable defaults for a
+-- pistol-style hold, but exact hand placement always benefits from a quick
+-- visual check in Studio (Play Solo, equip, look at the hand) since I have
+-- no way to render and inspect this visually from here. If the grip looks
+-- off, adjust the CFrame math near the bottom of buildTool().
+
+local ServerStorage = game:GetService("ServerStorage")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Config = require(ReplicatedStorage.Modules.Config)
+
+local toolsFolder = ServerStorage:FindFirstChild("Tools")
+if not toolsFolder then
+	toolsFolder = Instance.new("Folder")
+	toolsFolder.Name = "Tools"
+	toolsFolder.Parent = ServerStorage
+end
+
+local function weld(part0: BasePart, part1: BasePart)
+	local w = Instance.new("WeldConstraint")
+	w.Part0 = part0
+	w.Part1 = part1
+	w.Parent = part0
+end
+
+local function buildTool(weaponKey: string)
+	local cfg = Config.Weapons[weaponKey]
+	if not cfg then
+		warn("[ToolBuilder] No config found for weapon key: " .. weaponKey)
+		return
+	end
+
+	-- Avoid rebuilding if this script somehow runs twice.
+	if toolsFolder:FindFirstChild(weaponKey) then
+		return
+	end
+
+	local tool = Instance.new("Tool")
+	tool.Name = weaponKey
+	tool.ToolTip = cfg.DisplayName
+	tool.RequiresHandle = true
+	tool.CanBeDropped = false
+
+	local handle = Instance.new("Part")
+	handle.Name = "Handle"
+	handle.Size = Vector3.new(0.6, 0.6, 2)
+	handle.Color = cfg.Color
+	handle.Material = Enum.Material.SmoothPlastic
+	handle.CanCollide = false
+	handle.Massless = true
+	handle.Parent = tool
+
+	local barrel = Instance.new("Part")
+	barrel.Name = "Barrel"
+	barrel.Size = Vector3.new(0.3, 0.3, 1.1)
+	barrel.Color = Color3.fromRGB(230, 230, 230)
+	barrel.Material = Enum.Material.Metal
+	barrel.CanCollide = false
+	barrel.Massless = true
+	barrel.CFrame = handle.CFrame * CFrame.new(0, 0.1, -1.4)
+	barrel.Parent = tool
+	weld(handle, barrel)
+
+	local grip = Instance.new("Part")
+	grip.Name = "GripDetail"
+	grip.Size = Vector3.new(0.5, 0.9, 0.5)
+	grip.Color = Color3.fromRGB(60, 60, 60)
+	grip.Material = Enum.Material.SmoothPlastic
+	grip.CanCollide = false
+	grip.Massless = true
+	grip.CFrame = handle.CFrame * CFrame.new(0, -0.6, 0.6)
+	grip.Parent = tool
+	weld(handle, grip)
+
+	local muzzle = Instance.new("Attachment")
+	muzzle.Name = "Muzzle"
+	muzzle.Position = Vector3.new(0, 0.1, -1.95) -- local to Handle
+	muzzle.Parent = handle
+
+	local shootSound = Instance.new("Sound")
+	shootSound.Name = "ShootSound"
+	shootSound.SoundId = Config.Sounds.Shoot
+	shootSound.Volume = 0.6
+	shootSound.RollOffMaxDistance = 150
+	shootSound.Parent = handle
+
+	local reloadSound = Instance.new("Sound")
+	reloadSound.Name = "ReloadSound"
+	reloadSound.SoundId = Config.Sounds.Reload
+	reloadSound.Volume = 0.5
+	reloadSound.RollOffMaxDistance = 80
+	reloadSound.Parent = handle
+
+	local emptySound = Instance.new("Sound")
+	emptySound.Name = "EmptySound"
+	emptySound.SoundId = Config.Sounds.OutOfAmmo
+	emptySound.Volume = 0.4
+	emptySound.Parent = handle
+
+	-- Pistol-style grip: handle sits along the forearm, barrel pointing
+	-- forward out of the fist.
+	tool.Grip = CFrame.new(0, -0.2, -0.8) * CFrame.Angles(math.rad(-90), 0, 0)
+
+	tool.Parent = toolsFolder
+end
+
+for _, weaponKey in ipairs(Config.WeaponOrder) do
+	buildTool(weaponKey)
+end
+
+print("[ToolBuilder] Built " .. #toolsFolder:GetChildren() .. " weapon tools into ServerStorage.Tools")
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="Script" referent="RBX00000015">
+<Properties>
+<string name="Name">MapBuilder</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- MapBuilder.server.lua
+-- Procedurally builds a "Food Court Arena": a flat picnic-ground floor,
+-- a crate perimeter, giant food-shaped cover obstacles, spawn points, and
+-- a shop stand with a ProximityPrompt. Runs once at server start.
+--
+-- Built from primitive Parts only (Shape = Ball/Cylinder/Block are real,
+-- valid BasePart properties) so nothing here depends on a mesh/image asset
+-- that might not exist.
+
+local Workspace = game:GetService("Workspace")
+
+if Workspace:FindFirstChild("ArenaBuilt") then
+	return -- idempotency guard in case this ever runs twice
+end
+local marker = Instance.new("BoolValue")
+marker.Name = "ArenaBuilt"
+marker.Parent = Workspace
+
+local ARENA_SIZE = 300 -- studs, square
+
+local arenaFolder = Instance.new("Folder")
+arenaFolder.Name = "FoodCourtArena"
+arenaFolder.Parent = Workspace
+
+local function newPart(props: { [string]: any }): Part
+	local part = Instance.new("Part")
+	part.Anchored = true
+	for key, value in pairs(props) do
+		(part :: any)[key] = value
+	end
+	part.Parent = arenaFolder
+	return part
+end
+
+-- ---------------------------------------------------------------------
+-- Ground
+-- ---------------------------------------------------------------------
+newPart({
+	Name = "Ground",
+	Size = Vector3.new(ARENA_SIZE, 2, ARENA_SIZE),
+	Position = Vector3.new(0, -1, 0),
+	Color = Color3.fromRGB(235, 210, 150), -- picnic-table tan
+	Material = Enum.Material.WoodPlanks,
+})
+
+-- ---------------------------------------------------------------------
+-- Perimeter crate wall (loops = reviewable, finite, no accidental
+-- unbounded geometry generation)
+-- ---------------------------------------------------------------------
+local half = ARENA_SIZE / 2
+local CRATE_SPACING = 20
+local CRATE_SIZE = Vector3.new(8, 10, 8)
+local crateColor = Color3.fromRGB(150, 105, 60)
+
+local function placeCrateWall(fromX: number, fromZ: number, dirX: number, dirZ: number, count: number)
+	for i = 0, count - 1 do
+		local x = fromX + dirX * i * CRATE_SPACING
+		local z = fromZ + dirZ * i * CRATE_SPACING
+		newPart({
+			Name = "WallCrate",
+			Size = CRATE_SIZE,
+			Position = Vector3.new(x, CRATE_SIZE.Y / 2, z),
+			Color = crateColor,
+			Material = Enum.Material.Wood,
+		})
+	end
+end
+
+local crateCount = math.floor(ARENA_SIZE / CRATE_SPACING)
+placeCrateWall(-half, -half, 1, 0, crateCount) -- south wall
+placeCrateWall(-half, half, 1, 0, crateCount) -- north wall
+placeCrateWall(-half, -half, 0, 1, crateCount) -- west wall
+placeCrateWall(half, -half, 0, 1, crateCount) -- east wall
+
+-- ---------------------------------------------------------------------
+-- Giant food cover obstacles, scattered around the arena interior
+-- ---------------------------------------------------------------------
+local function buildMeatball(position: Vector3)
+	newPart({
+		Name = "Meatball",
+		Shape = Enum.PartType.Ball,
+		Size = Vector3.new(14, 14, 14),
+		Position = position + Vector3.new(0, 7, 0),
+		Color = Color3.fromRGB(92, 56, 40),
+		Material = Enum.Material.Pebble,
+	})
+end
+
+local function buildPickle(position: Vector3)
+	local part = newPart({
+		Name = "Pickle",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(18, 6, 6),
+		Position = position + Vector3.new(0, 9, 0),
+		Color = Color3.fromRGB(70, 120, 50),
+		Material = Enum.Material.SmoothPlastic,
+	})
+	part.Orientation = Vector3.new(0, 0, 90) -- stand the cylinder upright
+end
+
+local function buildBurgerStack(position: Vector3)
+	-- Bottom bun
+	newPart({
+		Name = "BunBottom",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(4, 16, 16),
+		Position = position + Vector3.new(0, 2, 0),
+		Color = Color3.fromRGB(210, 160, 90),
+		Material = Enum.Material.SmoothPlastic,
+		Orientation = Vector3.new(0, 0, 90),
+	})
+	-- Patty
+	newPart({
+		Name = "Patty",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(3, 15, 15),
+		Position = position + Vector3.new(0, 5.5, 0),
+		Color = Color3.fromRGB(80, 50, 35),
+		Material = Enum.Material.Slate,
+		Orientation = Vector3.new(0, 0, 90),
+	})
+	-- Top bun (domed with a ball cut by a block would be overkill — a
+	-- slightly larger cylinder reads fine as a bun at arena scale)
+	newPart({
+		Name = "BunTop",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(6, 17, 17),
+		Position = position + Vector3.new(0, 10, 0),
+		Color = Color3.fromRGB(220, 170, 100),
+		Material = Enum.Material.SmoothPlastic,
+		Orientation = Vector3.new(0, 0, 90),
+	})
+end
+
+local obstacleLayout = {
+	{ kind = "meatball", pos = Vector3.new(60, 0, 60) },
+	{ kind = "meatball", pos = Vector3.new(-60, 0, -60) },
+	{ kind = "pickle", pos = Vector3.new(60, 0, -60) },
+	{ kind = "pickle", pos = Vector3.new(-60, 0, 60) },
+	{ kind = "burger", pos = Vector3.new(0, 0, 90) },
+	{ kind = "burger", pos = Vector3.new(0, 0, -90) },
+	{ kind = "meatball", pos = Vector3.new(90, 0, 0) },
+	{ kind = "pickle", pos = Vector3.new(-90, 0, 0) },
+	{ kind = "burger", pos = Vector3.new(40, 0, 0) },
+	{ kind = "meatball", pos = Vector3.new(-40, 0, 0) },
+}
+
+for _, entry in ipairs(obstacleLayout) do
+	if entry.kind == "meatball" then
+		buildMeatball(entry.pos)
+	elseif entry.kind == "pickle" then
+		buildPickle(entry.pos)
+	elseif entry.kind == "burger" then
+		buildBurgerStack(entry.pos)
+	end
+end
+
+-- ---------------------------------------------------------------------
+-- Spawn locations, ringed around the center so players don't spawn on
+-- top of obstacles or each other
+-- ---------------------------------------------------------------------
+local SPAWN_RADIUS = 120
+local SPAWN_COUNT = 8
+for i = 1, SPAWN_COUNT do
+	local angle = (i / SPAWN_COUNT) * math.pi * 2
+	local pos = Vector3.new(math.cos(angle) * SPAWN_RADIUS, 2, math.sin(angle) * SPAWN_RADIUS)
+	local spawn = Instance.new("SpawnLocation")
+	spawn.Name = "Spawn_" .. i
+	spawn.Size = Vector3.new(6, 1, 6)
+	spawn.Position = pos
+	spawn.Anchored = true
+	spawn.CanCollide = true
+	spawn.Transparency = 1
+	spawn.Neutral = true
+	spawn.Duration = 0
+	spawn.Parent = arenaFolder
+end
+
+-- ---------------------------------------------------------------------
+-- Shop stand: a simple booth with a ProximityPrompt that the client UI
+-- listens for to open the Shop screen.
+-- ---------------------------------------------------------------------
+local standBase = newPart({
+	Name = "ShopStandBase",
+	Size = Vector3.new(10, 6, 6),
+	Position = Vector3.new(0, 3, 0),
+	Color = Color3.fromRGB(200, 60, 60),
+	Material = Enum.Material.SmoothPlastic,
+	CanCollide = true,
+})
+
+local sign = newPart({
+	Name = "ShopSign",
+	Size = Vector3.new(10, 2, 0.5),
+	Position = Vector3.new(0, 7, 0),
+	Color = Color3.fromRGB(255, 240, 230),
+	Material = Enum.Material.Neon,
+	CanCollide = false,
+})
+
+local prompt = Instance.new("ProximityPrompt")
+prompt.Name = "OpenShopPrompt"
+prompt.ActionText = "Open Shop"
+prompt.ObjectText = "Food Weapon Shop"
+prompt.HoldDuration = 0
+prompt.MaxActivationDistance = 12
+prompt.RequiresLineOfSight = false
+prompt.Parent = standBase
+
+print("[MapBuilder] Food Court Arena built: " .. #arenaFolder:GetChildren() .. " parts/instances")
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="Script" referent="RBX00000016">
+<Properties>
+<string name="Name">GameServer</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- GameServer.server.lua
+-- Owns: player join/leave, data init/save, tool granting on spawn,
+-- server-authoritative hit validation & damage, kill crediting, and
+-- the AmmoUpdate / CashUpdate / Notify / WeaponHitEffect remotes.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
+local Workspace = game:GetService("Workspace")
+
+local Config = require(ReplicatedStorage.Modules.Config)
+local DataManager = require(script.Parent.DataManager)
+local Monetization = require(script.Parent.Monetization)
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local FireWeapon = Remotes:WaitForChild("FireWeapon") :: RemoteEvent
+local ReloadWeapon = Remotes:WaitForChild("ReloadWeapon") :: RemoteEvent
+local AmmoUpdate = Remotes:WaitForChild("AmmoUpdate") :: RemoteEvent
+local CashUpdate = Remotes:WaitForChild("CashUpdate") :: RemoteEvent
+local Notify = Remotes:WaitForChild("Notify") :: RemoteEvent
+local WeaponHitEffect = Remotes:WaitForChild("WeaponHitEffect") :: RemoteEvent
+local DataReady = Remotes:WaitForChild("DataReady") :: RemoteEvent
+local RequestAmmo = Remotes:WaitForChild("RequestAmmo") :: RemoteEvent
+
+-- ServerStorage.Tools is built synchronously (no yields) by ToolBuilder,
+-- which runs before any player can join, but we still wait defensively in
+-- case load order ever changes.
+local toolsFolder = ServerStorage:WaitForChild("Tools", 10)
+if not toolsFolder then
+	error("[GameServer] ServerStorage.Tools never appeared — ToolBuilder may have failed.")
+end
+
+type AmmoState = { current: number, reloading: boolean }
+-- player -> weaponName -> ammo state
+local ammoByPlayer: { [Player]: { [string]: AmmoState } } = {}
+-- player -> weaponName -> last fire timestamp (os.clock())
+local lastFireByPlayer: { [Player]: { [string]: number } } = {}
+-- humanoid -> { player = attacker, time = os.clock() }, for kill credit
+local damageTags: { [Humanoid]: { player: Player, time: number } } = {}
+
+local TAG_WINDOW = 8 -- seconds a hit still counts toward kill credit
+
+local function getAmmoState(player: Player, weaponName: string): AmmoState
+	local perPlayer = ammoByPlayer[player]
+	if not perPlayer then
+		perPlayer = {}
+		ammoByPlayer[player] = perPlayer
+	end
+	local state = perPlayer[weaponName]
+	if not state then
+		local cfg = Config.Weapons[weaponName]
+		state = { current = cfg and cfg.MagSize or 0, reloading = false }
+		perPlayer[weaponName] = state
+	end
+	return state
+end
+
+local function sendAmmo(player: Player, weaponName: string)
+	local state = getAmmoState(player, weaponName)
+	AmmoUpdate:FireClient(player, weaponName, state.current, state.reloading)
+end
+
+local function notifyAll(message: string)
+	Notify:FireAllClients(message)
+end
+
+-- ---------------------------------------------------------------------
+-- Giving tools on spawn
+-- ---------------------------------------------------------------------
+local function giveTools(player: Player)
+	local character = player.Character
+	if not character then
+		return
+	end
+	local backpack = player:FindFirstChildOfClass("Backpack")
+	if not backpack then
+		return
+	end
+
+	local data = DataManager.Get(player)
+	local owned = data and data.OwnedWeapons or { KetchupBlaster = true }
+
+	for _, weaponName in ipairs(Config.WeaponOrder) do
+		if owned[weaponName] then
+			local template = toolsFolder:FindFirstChild(weaponName)
+			if template and template:IsA("Tool") then
+				local clone = template:Clone()
+				clone.Parent = backpack
+				-- Fresh full magazine each spawn (standard for most shooters;
+				-- avoids ammo state desync across deaths).
+				ammoByPlayer[player] = ammoByPlayer[player] or {}
+				ammoByPlayer[player][weaponName] = { current = Config.Weapons[weaponName].MagSize, reloading = false }
+			else
+				warn("[GameServer] Missing tool template for weapon: " .. weaponName)
+			end
+		end
+	end
+end
+
+-- ---------------------------------------------------------------------
+-- Player join / leave
+-- ---------------------------------------------------------------------
+Players.PlayerAdded:Connect(function(player)
+	DataManager.Init(player)
+	DataReady:FireClient(player)
+
+	player.CharacterAdded:Connect(function(character)
+		local humanoid = character:WaitForChild("Humanoid", 5) :: Humanoid?
+		if not humanoid then
+			warn("[GameServer] Character for " .. player.Name .. " has no Humanoid after 5s")
+			return
+		end
+
+		task.defer(giveTools, player) -- defer so Backpack exists first
+
+		local diedConn: RBXScriptConnection
+		diedConn = humanoid.Died:Connect(function()
+			DataManager.AddDeath(player)
+			local tag = damageTags[humanoid]
+			if tag and (os.clock() - tag.time) <= TAG_WINDOW and tag.player ~= player and tag.player.Parent then
+				local reward = 25
+				if Monetization.OwnsDoubleCash(tag.player) then
+					reward *= Config.DoubleCashMultiplier
+				end
+				DataManager.AddCash(tag.player, reward)
+				DataManager.AddKill(tag.player)
+				notifyAll(("%s splatted %s! (+%d Cash)"):format(tag.player.Name, player.Name, reward))
+			else
+				notifyAll(player.Name .. " was eliminated.")
+			end
+			damageTags[humanoid] = nil
+			diedConn:Disconnect()
+		end)
+	end)
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	DataManager.Save(player)
+	DataManager.Release(player)
+	ammoByPlayer[player] = nil
+	lastFireByPlayer[player] = nil
+end)
+
+game:BindToClose(function()
+	if not game:GetService("RunService"):IsStudio() then
+		task.wait(1) -- give in-flight requests a moment to settle
+	end
+	for _, player in ipairs(Players:GetPlayers()) do
+		DataManager.Save(player)
+	end
+end)
+
+-- Periodic autosave safety net in case a server crashes without a clean
+-- PlayerRemoving/BindToClose (e.g. Roblox server restarts).
+task.spawn(function()
+	while true do
+		task.wait(120)
+		for _, player in ipairs(Players:GetPlayers()) do
+			DataManager.Save(player)
+		end
+	end
+end)
+
+-- ---------------------------------------------------------------------
+-- Firing — fully server-validated
+-- ---------------------------------------------------------------------
+local raycastParams = RaycastParams.new()
+raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+
+FireWeapon.OnServerEvent:Connect(function(player: Player, weaponName: unknown, rawDirection: unknown)
+	if typeof(weaponName) ~= "string" or typeof(rawDirection) ~= "Vector3" then
+		return -- malformed/exploited call
+	end
+
+	local cfg = Config.Weapons[weaponName]
+	if not cfg then
+		return
+	end
+
+	local character = player.Character
+	if not character then
+		return
+	end
+	local tool = character:FindFirstChild(weaponName)
+	if not tool or not tool:IsA("Tool") then
+		return -- not actually holding this weapon; reject
+	end
+	local humanoidRootPart = character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local head = character:FindFirstChild("Head") :: BasePart?
+	if not humanoidRootPart or not head then
+		return
+	end
+
+	local now = os.clock()
+	lastFireByPlayer[player] = lastFireByPlayer[player] or {}
+	local lastFire = lastFireByPlayer[player][weaponName] or 0
+	if (now - lastFire) < (cfg.FireRate * 0.9) then
+		return -- rate-limited: client is firing faster than this weapon allows
+	end
+
+	local state = getAmmoState(player, weaponName)
+	if state.reloading or state.current <= 0 then
+		return
+	end
+	lastFireByPlayer[player][weaponName] = now
+	state.current -= 1
+	sendAmmo(player, weaponName)
+
+	-- Never trust a client-supplied origin; use the server's own knowledge
+	-- of where this player's head is.
+	local origin = head.Position
+	local direction = rawDirection.Magnitude > 0 and rawDirection.Unit or Vector3.new(0, 0, -1)
+
+	raycastParams.FilterDescendantsInstances = { character }
+
+	local function fireOneRay(rayDirection: Vector3)
+		local result = Workspace:Raycast(origin, rayDirection * cfg.Range, raycastParams)
+		if result then
+			WeaponHitEffect:FireAllClients(result.Position, result.Normal)
+			local hitModel = result.Instance:FindFirstAncestorOfClass("Model")
+			local hitHumanoid = hitModel and hitModel:FindFirstChildOfClass("Humanoid")
+			if hitHumanoid and hitHumanoid.Health > 0 then
+				local victim = Players:GetPlayerFromCharacter(hitModel)
+				if victim and victim ~= player then
+					hitHumanoid:TakeDamage(cfg.Damage)
+					damageTags[hitHumanoid] = { player = player, time = os.clock() }
+				end
+			end
+		end
+	end
+
+	if cfg.Pellets and cfg.Pellets > 1 then
+		-- Shotgun-style spread: each pellet jitters independently from the
+		-- SAME base aim direction, so spread doesn't compound pellet-to-pellet.
+		local baseDirection = direction
+		local spread = 0.06
+		for _ = 1, cfg.Pellets do
+			local jitter = Vector3.new(
+				(math.random() - 0.5) * spread,
+				(math.random() - 0.5) * spread,
+				(math.random() - 0.5) * spread
+			)
+			local jitteredDir = baseDirection + jitter
+			fireOneRay(jitteredDir.Magnitude > 0 and jitteredDir.Unit or baseDirection)
+		end
+	else
+		fireOneRay(direction)
+	end
+
+	if tool:FindFirstChild("Handle") then
+		local handle = tool.Handle :: BasePart
+		local sound = handle:FindFirstChild("ShootSound")
+		if sound and sound:IsA("Sound") then
+			sound:Play()
+		end
+	end
+end)
+
+-- ---------------------------------------------------------------------
+-- Reloading — server-timed, so a client can't claim an instant reload
+-- ---------------------------------------------------------------------
+ReloadWeapon.OnServerEvent:Connect(function(player: Player, weaponName: unknown)
+	if typeof(weaponName) ~= "string" then
+		return
+	end
+	local cfg = Config.Weapons[weaponName]
+	if not cfg then
+		return
+	end
+	local character = player.Character
+	local tool = character and character:FindFirstChild(weaponName)
+	if not tool or not tool:IsA("Tool") then
+		return
+	end
+
+	local state = getAmmoState(player, weaponName)
+	if state.reloading or state.current >= cfg.MagSize then
+		return
+	end
+
+	state.reloading = true
+	sendAmmo(player, weaponName)
+
+	local handle = tool:FindFirstChild("Handle")
+	local sound = handle and handle:FindFirstChild("ReloadSound")
+	if sound and sound:IsA("Sound") then
+		sound:Play()
+	end
+
+	local reloadTime = cfg.ReloadTime
+	if Monetization.OwnsFastReload(player) then
+		reloadTime *= Config.FastReloadMultiplier
+	end
+
+	task.delay(reloadTime, function()
+		-- Player may have left, died, or switched tools mid-reload.
+		if not player.Parent then
+			return
+		end
+		state.current = cfg.MagSize
+		state.reloading = false
+		sendAmmo(player, weaponName)
+	end)
+end)
+
+-- Lets the client ask "what's my ammo for this weapon right now" when the
+-- player switches tools, instead of guessing client-side.
+RequestAmmo.OnServerEvent:Connect(function(player: Player, weaponName: unknown)
+	if typeof(weaponName) ~= "string" or not Config.Weapons[weaponName] then
+		return
+	end
+	local character = player.Character
+	if not character or not character:FindFirstChild(weaponName) then
+		return -- not actually holding it; nothing to report
+	end
+	sendAmmo(player, weaponName)
+end)
+
+-- ---------------------------------------------------------------------
+-- Cash HUD sync: push an update whenever leaderstats.Cash changes, and
+-- once immediately on join so the HUD isn't blank.
+-- ---------------------------------------------------------------------
+Players.PlayerAdded:Connect(function(player)
+	player:WaitForChild("leaderstats", 10)
+	local leaderstats = player:FindFirstChild("leaderstats")
+	if not leaderstats then
+		return
+	end
+	local cash = leaderstats:WaitForChild("Cash", 10)
+	if cash and cash:IsA("IntValue") then
+		CashUpdate:FireClient(player, cash.Value)
+		cash:GetPropertyChangedSignal("Value"):Connect(function()
+			CashUpdate:FireClient(player, cash.Value)
+		end)
+	end
+end)
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="Script" referent="RBX00000017">
+<Properties>
+<string name="Name">ShopServer</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- ShopServer.server.lua
+-- Handles in-game "Cash" purchases of weapons (as opposed to Robux
+-- gamepasses/products, which Monetization.lua handles). All validation is
+-- server-side: price, ownership, and balance are never trusted from the
+-- client.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
+
+local Config = require(ReplicatedStorage.Modules.Config)
+local DataManager = require(script.Parent.DataManager)
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local BuyShopItem = Remotes:WaitForChild("BuyShopItem") :: RemoteEvent
+local Notify = Remotes:WaitForChild("Notify") :: RemoteEvent
+
+local toolsFolder = ServerStorage:WaitForChild("Tools", 10)
+
+BuyShopItem.OnServerEvent:Connect(function(player: Player, weaponName: unknown)
+	if typeof(weaponName) ~= "string" then
+		return
+	end
+	local cfg = Config.Weapons[weaponName]
+	if not cfg then
+		return
+	end
+
+	if not DataManager.Get(player) then
+		return -- data not loaded yet; reject rather than risk a bad write
+	end
+
+	if DataManager.OwnsWeapon(player, weaponName) then
+		Notify:FireClient(player, "You already own the " .. cfg.DisplayName .. ".")
+		return
+	end
+
+	if not DataManager.TrySpendCash(player, cfg.Price) then
+		Notify:FireClient(player, "Not enough Cash for the " .. cfg.DisplayName .. ".")
+		return
+	end
+
+	DataManager.GrantWeapon(player, weaponName)
+
+	-- Give it immediately if they're alive, so they don't have to respawn.
+	local backpack = player:FindFirstChildOfClass("Backpack")
+	local template = toolsFolder and toolsFolder:FindFirstChild(weaponName)
+	local alreadyEquipped = player.Character and player.Character:FindFirstChild(weaponName) ~= nil
+	if backpack and template and template:IsA("Tool") and not alreadyEquipped then
+		if not backpack:FindFirstChild(weaponName) then
+			template:Clone().Parent = backpack
+		end
+	end
+
+	Notify:FireClient(player, "Purchased the " .. cfg.DisplayName .. "!")
+end)
+]]></ProtectedString>
+</Properties>
+</Item>
+</Item>
+<Item class="StarterPlayer" referent="RBX0000001B">
+<Properties>
+<string name="Name">StarterPlayer</string>
+</Properties>
+<Item class="StarterPlayerScripts" referent="RBX00000018">
+<Item class="LocalScript" referent="RBX00000019">
+<Properties>
+<string name="Name">ClientController</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- ClientController.client.lua
+-- Handles weapon input, local (predictive) VFX/SFX, and listens to the
+-- server-authoritative remotes for ammo/cash/kill-feed/hit-effect updates.
+-- No damage or ammo math happens here — this script only ever displays
+-- what the server tells it, and asks the server to do things.
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Debris = game:GetService("Debris")
+local Workspace = game:GetService("Workspace")
+
+local Config = require(ReplicatedStorage.Modules.Config)
+local ApexMotion = require(ReplicatedStorage.Modules.ApexMotion)
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local FireWeapon = Remotes:WaitForChild("FireWeapon") :: RemoteEvent
+local ReloadWeapon = Remotes:WaitForChild("ReloadWeapon") :: RemoteEvent
+local AmmoUpdate = Remotes:WaitForChild("AmmoUpdate") :: RemoteEvent
+local CashUpdate = Remotes:WaitForChild("CashUpdate") :: RemoteEvent
+local Notify = Remotes:WaitForChild("Notify") :: RemoteEvent
+local WeaponHitEffect = Remotes:WaitForChild("WeaponHitEffect") :: RemoteEvent
+local RequestAmmo = Remotes:WaitForChild("RequestAmmo") :: RemoteEvent
+
+local player = Players.LocalPlayer
+local camera = Workspace.CurrentCamera
+
+local currentTool: Tool? = nil
+local seenTools: { [Tool]: boolean } = {}
+
+-- Fires a signal other LocalScripts (UIBuilder) can read via BindableEvent-
+-- style globals kept on the player instance, avoiding any ordering
+-- dependency between the two client scripts.
+local AmmoChanged = Instance.new("BindableEvent")
+local CashChanged = Instance.new("BindableEvent")
+local NotifyReceived = Instance.new("BindableEvent")
+local ShopToggleRequested = Instance.new("BindableEvent")
+local ToolEquippedChanged = Instance.new("BindableEvent")
+AmmoChanged.Name = "ApexAmmoChanged"
+CashChanged.Name = "ApexCashChanged"
+NotifyReceived.Name = "ApexNotifyReceived"
+ShopToggleRequested.Name = "ApexShopToggleRequested"
+ToolEquippedChanged.Name = "ApexToolEquipped"
+AmmoChanged.Parent = player
+CashChanged.Parent = player
+NotifyReceived.Parent = player
+ShopToggleRequested.Parent = player
+ToolEquippedChanged.Parent = player
+
+-- ---------------------------------------------------------------------
+-- Local (predictive) effects — purely cosmetic, never affect damage.
+-- ---------------------------------------------------------------------
+local function spawnMuzzleFlash(tool: Tool)
+	local handle = tool:FindFirstChild("Handle")
+	local muzzle = handle and handle:FindFirstChild("Muzzle")
+	if not muzzle or not muzzle:IsA("Attachment") then
+		return
+	end
+
+	local light = Instance.new("PointLight")
+	light.Color = Color3.fromRGB(255, 200, 120)
+	light.Range = 10
+	light.Brightness = 3
+	light.Parent = muzzle
+	Debris:AddItem(light, 0.08)
+
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Texture = "rbxasset://textures/particles/sparks_main.dds"
+	emitter.Lifetime = NumberRange.new(0.05, 0.1)
+	emitter.Speed = NumberRange.new(4, 8)
+	emitter.Rate = 0
+	emitter.Parent = muzzle
+	emitter:Emit(8)
+	Debris:AddItem(emitter, 0.3)
+end
+
+local function spawnLocalTracer(origin: Vector3, direction: Vector3, range: number)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	if player.Character then
+		params.FilterDescendantsInstances = { player.Character }
+	end
+	local result = Workspace:Raycast(origin, direction * range, params)
+	local endPoint = result and result.Position or (origin + direction * range)
+
+	local distance = (endPoint - origin).Magnitude
+	local tracer = Instance.new("Part")
+	tracer.Anchored = true
+	tracer.CanCollide = false
+	tracer.Material = Enum.Material.Neon
+	tracer.Color = Color3.fromRGB(255, 230, 150)
+	tracer.Size = Vector3.new(0.08, 0.08, distance)
+	tracer.CFrame = CFrame.lookAt(origin, endPoint) * CFrame.new(0, 0, -distance / 2)
+	tracer.Parent = Workspace
+	Debris:AddItem(tracer, 0.08)
+end
+
+local function spawnSplat(position: Vector3, normal: Vector3)
+	local attachPart = Instance.new("Part")
+	attachPart.Anchored = true
+	attachPart.CanCollide = false
+	attachPart.Transparency = 1
+	attachPart.Size = Vector3.new(0.2, 0.2, 0.2)
+	attachPart.CFrame = CFrame.new(position, position + normal)
+	attachPart.Parent = Workspace
+
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	emitter.Lifetime = NumberRange.new(0.3, 0.6)
+	emitter.Speed = NumberRange.new(3, 6)
+	emitter.SpreadAngle = Vector2.new(45, 45)
+	emitter.Rate = 0
+	emitter.Parent = attachPart
+	emitter:Emit(14)
+
+	local sound = Instance.new("Sound")
+	sound.SoundId = Config.Sounds.Splat
+	sound.Volume = 0.5
+	sound.Parent = attachPart
+	sound:Play()
+
+	Debris:AddItem(attachPart, 1.5)
+end
+
+WeaponHitEffect.OnClientEvent:Connect(function(position: Vector3, normal: Vector3)
+	spawnSplat(position, normal)
+end)
+
+-- ---------------------------------------------------------------------
+-- Tool wiring
+-- ---------------------------------------------------------------------
+local function setupTool(tool: Tool)
+	if seenTools[tool] then
+		return
+	end
+	seenTools[tool] = true
+
+	tool.Equipped:Connect(function()
+		currentTool = tool
+		ToolEquippedChanged:Fire(tool.Name)
+		RequestAmmo:FireServer(tool.Name)
+	end)
+
+	tool.Unequipped:Connect(function()
+		if currentTool == tool then
+			currentTool = nil
+			ToolEquippedChanged:Fire(nil)
+		end
+	end)
+
+	tool.Activated:Connect(function()
+		local character = player.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if not character or not humanoid or humanoid.Health <= 0 then
+			return
+		end
+		local cfg = Config.Weapons[tool.Name]
+		if not cfg then
+			return
+		end
+
+		local direction = camera.CFrame.LookVector
+		FireWeapon:FireServer(tool.Name, direction)
+
+		ApexMotion.PlayRecoil(character)
+		spawnMuzzleFlash(tool)
+
+		local handle = tool:FindFirstChild("Handle") :: BasePart?
+		local muzzle = handle and handle:FindFirstChild("Muzzle")
+		if muzzle and muzzle:IsA("Attachment") then
+			spawnLocalTracer(muzzle.WorldPosition, direction, cfg.Range)
+		end
+	end)
+end
+
+local function watchContainer(container: Instance)
+	for _, child in ipairs(container:GetChildren()) do
+		if child:IsA("Tool") then
+			setupTool(child)
+		end
+	end
+	container.ChildAdded:Connect(function(child)
+		if child:IsA("Tool") then
+			setupTool(child)
+		end
+	end)
+end
+
+local backpack = player:WaitForChild("Backpack", 10)
+if backpack then
+	watchContainer(backpack)
+end
+
+player.CharacterAdded:Connect(function(character)
+	watchContainer(character)
+end)
+if player.Character then
+	watchContainer(player.Character)
+end
+
+-- ---------------------------------------------------------------------
+-- Reload input
+-- ---------------------------------------------------------------------
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then
+		return
+	end
+	if input.KeyCode == Enum.KeyCode.R and currentTool then
+		local cfg = Config.Weapons[currentTool.Name]
+		if cfg then
+			ReloadWeapon:FireServer(currentTool.Name)
+			local character = player.Character
+			if character then
+				ApexMotion.PlayReload(character, cfg.ReloadTime)
+			end
+		end
+	elseif input.KeyCode == Enum.KeyCode.B then
+		ShopToggleRequested:Fire()
+	end
+end)
+
+-- ---------------------------------------------------------------------
+-- Forward server remotes to BindableEvents for UIBuilder to consume.
+-- ---------------------------------------------------------------------
+AmmoUpdate.OnClientEvent:Connect(function(weaponName: string, current: number, reloading: boolean)
+	AmmoChanged:Fire(weaponName, current, reloading)
+end)
+
+CashUpdate.OnClientEvent:Connect(function(amount: number)
+	CashChanged:Fire(amount)
+end)
+
+Notify.OnClientEvent:Connect(function(message: string)
+	NotifyReceived:Fire(message)
+end)
+
+ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)
+	if prompt.Name == "OpenShopPrompt" then
+		ShopToggleRequested:Fire()
+	end
+end)
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="LocalScript" referent="RBX0000001A">
+<Properties>
+<string name="Name">UIBuilder</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- UIBuilder.client.lua
+-- Builds the HUD (cash, health, ammo, kill feed, crosshair) and the Shop
+-- screen entirely from code. Listens only to BindableEvents published by
+-- ClientController.client.lua (ApexAmmoChanged, ApexCashChanged,
+-- ApexNotifyReceived, ApexShopToggleRequested, ApexToolEquipped) so the two
+-- scripts have no load-order dependency on each other.
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local MarketplaceService = game:GetService("MarketplaceService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage.Modules.Config)
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local BuyShopItem = Remotes:WaitForChild("BuyShopItem") :: RemoteEvent
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local AmmoChanged = player:WaitForChild("ApexAmmoChanged") :: BindableEvent
+local CashChanged = player:WaitForChild("ApexCashChanged") :: BindableEvent
+local NotifyReceived = player:WaitForChild("ApexNotifyReceived") :: BindableEvent
+local ShopToggleRequested = player:WaitForChild("ApexShopToggleRequested") :: BindableEvent
+local ToolEquippedChanged = player:WaitForChild("ApexToolEquipped") :: BindableEvent
+
+-- A small shared palette keeps every panel visually consistent.
+local PALETTE = {
+	Panel = Color3.fromRGB(32, 28, 26),
+	PanelLight = Color3.fromRGB(46, 40, 37),
+	Accent = Color3.fromRGB(230, 90, 60), -- ketchup red
+	AccentAlt = Color3.fromRGB(230, 190, 60), -- mustard yellow
+	Text = Color3.fromRGB(245, 240, 235),
+	SubText = Color3.fromRGB(190, 180, 175),
+	Good = Color3.fromRGB(110, 200, 120),
+	Bad = Color3.fromRGB(220, 90, 90),
+}
+
+local function corner(radius: number): UICorner
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, radius)
+	return c
+end
+
+local function stroke(color: Color3, thickness: number): UIStroke
+	local s = Instance.new("UIStroke")
+	s.Color = color
+	s.Thickness = thickness
+	return s
+end
+
+-- =========================================================================
+-- HUD
+-- =========================================================================
+local hud = Instance.new("ScreenGui")
+hud.Name = "HUD"
+hud.ResetOnSpawn = false
+hud.IgnoreGuiInset = true
+hud.Parent = playerGui
+
+-- Crosshair
+local crosshair = Instance.new("Frame")
+crosshair.Name = "Crosshair"
+crosshair.AnchorPoint = Vector2.new(0.5, 0.5)
+crosshair.Position = UDim2.new(0.5, 0, 0.5, 0)
+crosshair.Size = UDim2.new(0, 20, 0, 20)
+crosshair.BackgroundTransparency = 1
+crosshair.Parent = hud
+
+for _, horizontal in ipairs({ true, false }) do
+	local bar = Instance.new("Frame")
+	bar.AnchorPoint = Vector2.new(0.5, 0.5)
+	bar.Position = UDim2.new(0.5, 0, 0.5, 0)
+	bar.BackgroundColor3 = PALETTE.Text
+	bar.BorderSizePixel = 0
+	bar.Size = horizontal and UDim2.new(0, 16, 0, 2) or UDim2.new(0, 2, 0, 16)
+	bar.Parent = crosshair
+end
+
+-- Top-left status panel: Cash + Health
+local statusPanel = Instance.new("Frame")
+statusPanel.Name = "StatusPanel"
+statusPanel.Position = UDim2.new(0, 16, 0, 16)
+statusPanel.Size = UDim2.new(0, 220, 0, 76)
+statusPanel.BackgroundColor3 = PALETTE.Panel
+statusPanel.BackgroundTransparency = 0.15
+statusPanel.Parent = hud
+do local _inst = corner(10); _inst.Parent = statusPanel end
+do local _inst = stroke(PALETTE.PanelLight, 1); _inst.Parent = statusPanel end
+
+local cashLabel = Instance.new("TextLabel")
+cashLabel.Name = "CashLabel"
+cashLabel.BackgroundTransparency = 1
+cashLabel.Position = UDim2.new(0, 12, 0, 6)
+cashLabel.Size = UDim2.new(1, -24, 0, 26)
+cashLabel.Font = Enum.Font.GothamBold
+cashLabel.TextSize = 20
+cashLabel.TextXAlignment = Enum.TextXAlignment.Left
+cashLabel.TextColor3 = PALETTE.AccentAlt
+cashLabel.Text = "$0 Cash"
+cashLabel.Parent = statusPanel
+
+local healthBG = Instance.new("Frame")
+healthBG.Position = UDim2.new(0, 12, 0, 40)
+healthBG.Size = UDim2.new(1, -24, 0, 16)
+healthBG.BackgroundColor3 = PALETTE.PanelLight
+healthBG.Parent = statusPanel
+do local _inst = corner(8); _inst.Parent = healthBG end
+
+local healthFill = Instance.new("Frame")
+healthFill.Name = "Fill"
+healthFill.Size = UDim2.new(1, 0, 1, 0)
+healthFill.BackgroundColor3 = PALETTE.Good
+healthFill.BorderSizePixel = 0
+healthFill.Parent = healthBG
+do local _inst = corner(8); _inst.Parent = healthFill end
+
+-- Top-right: Ammo counter
+local ammoPanel = Instance.new("Frame")
+ammoPanel.Name = "AmmoPanel"
+ammoPanel.AnchorPoint = Vector2.new(1, 0)
+ammoPanel.Position = UDim2.new(1, -16, 0, 16)
+ammoPanel.Size = UDim2.new(0, 160, 0, 56)
+ammoPanel.BackgroundColor3 = PALETTE.Panel
+ammoPanel.BackgroundTransparency = 0.15
+ammoPanel.Parent = hud
+do local _inst = corner(10); _inst.Parent = ammoPanel end
+do local _inst = stroke(PALETTE.PanelLight, 1); _inst.Parent = ammoPanel end
+
+local ammoLabel = Instance.new("TextLabel")
+ammoLabel.BackgroundTransparency = 1
+ammoLabel.Size = UDim2.new(1, 0, 0.65, 0)
+ammoLabel.Font = Enum.Font.GothamBold
+ammoLabel.TextSize = 22
+ammoLabel.TextColor3 = PALETTE.Text
+ammoLabel.Text = "— / —"
+ammoLabel.Parent = ammoPanel
+
+local weaponNameLabel = Instance.new("TextLabel")
+weaponNameLabel.Position = UDim2.new(0, 0, 0.65, 0)
+weaponNameLabel.BackgroundTransparency = 1
+weaponNameLabel.Size = UDim2.new(1, 0, 0.35, 0)
+weaponNameLabel.Font = Enum.Font.Gotham
+weaponNameLabel.TextSize = 13
+weaponNameLabel.TextColor3 = PALETTE.SubText
+weaponNameLabel.Text = "No weapon equipped"
+weaponNameLabel.Parent = ammoPanel
+
+-- Kill feed, below the ammo panel
+local killFeed = Instance.new("Frame")
+killFeed.Name = "KillFeed"
+killFeed.AnchorPoint = Vector2.new(1, 0)
+killFeed.Position = UDim2.new(1, -16, 0, 84)
+killFeed.Size = UDim2.new(0, 320, 0, 200)
+killFeed.BackgroundTransparency = 1
+killFeed.Parent = hud
+
+local killFeedLayout = Instance.new("UIListLayout")
+killFeedLayout.FillDirection = Enum.FillDirection.Vertical
+killFeedLayout.SortOrder = Enum.SortOrder.LayoutOrder
+killFeedLayout.Padding = UDim.new(0, 4)
+killFeedLayout.Parent = killFeed
+
+-- Bottom hint
+local hint = Instance.new("TextLabel")
+hint.AnchorPoint = Vector2.new(0.5, 1)
+hint.Position = UDim2.new(0.5, 0, 1, -16)
+hint.Size = UDim2.new(0, 500, 0, 20)
+hint.BackgroundTransparency = 1
+hint.Font = Enum.Font.Gotham
+hint.TextSize = 14
+hint.TextColor3 = PALETTE.SubText
+hint.Text = "Click to fire  •  R to reload  •  B or the Shop Stand to buy"
+hint.Parent = hud
+
+-- ---------------------------------------------------------------------
+-- HUD update logic
+-- ---------------------------------------------------------------------
+local function setHealthBar(ratio: number)
+	ratio = math.clamp(ratio, 0, 1)
+	TweenService:Create(healthFill, TweenInfo.new(0.2), { Size = UDim2.new(ratio, 0, 1, 0) }):Play()
+	healthFill.BackgroundColor3 = ratio > 0.5 and PALETTE.Good or (ratio > 0.2 and PALETTE.AccentAlt or PALETTE.Bad)
+end
+
+local function hookHumanoid(character: Model)
+	local humanoid = character:WaitForChild("Humanoid", 5) :: Humanoid?
+	if not humanoid then
+		return
+	end
+	setHealthBar(humanoid.Health / math.max(humanoid.MaxHealth, 1))
+	humanoid.HealthChanged:Connect(function(health)
+		setHealthBar(health / math.max(humanoid.MaxHealth, 1))
+	end)
+end
+
+player.CharacterAdded:Connect(hookHumanoid)
+if player.Character then
+	hookHumanoid(player.Character)
+end
+
+local currentWeaponName: string? = nil
+
+ToolEquippedChanged.Event:Connect(function(weaponName: string?)
+	currentWeaponName = weaponName
+	if weaponName then
+		local cfg = Config.Weapons[weaponName]
+		weaponNameLabel.Text = cfg and cfg.DisplayName or weaponName
+		ammoLabel.Text = "..."
+	else
+		weaponNameLabel.Text = "No weapon equipped"
+		ammoLabel.Text = "— / —"
+	end
+end)
+
+AmmoChanged.Event:Connect(function(weaponName: string, current: number?, reloading: boolean?)
+	if weaponName ~= currentWeaponName or current == nil then
+		return
+	end
+	local cfg = Config.Weapons[weaponName]
+	local magSize = cfg and cfg.MagSize or current
+	if reloading then
+		ammoLabel.Text = "Reloading…"
+		ammoLabel.TextColor3 = PALETTE.AccentAlt
+	else
+		ammoLabel.Text = current .. " / " .. magSize
+		ammoLabel.TextColor3 = current > 0 and PALETTE.Text or PALETTE.Bad
+	end
+end)
+
+CashChanged.Event:Connect(function(amount: number)
+	cashLabel.Text = "$" .. amount .. " Cash"
+end)
+
+local killFeedOrder = 0
+NotifyReceived.Event:Connect(function(message: string)
+	killFeedOrder += 1
+	local entry = Instance.new("TextLabel")
+	entry.LayoutOrder = killFeedOrder
+	entry.Size = UDim2.new(1, 0, 0, 22)
+	entry.BackgroundColor3 = PALETTE.Panel
+	entry.BackgroundTransparency = 0.25
+	entry.Font = Enum.Font.Gotham
+	entry.TextSize = 14
+	entry.TextColor3 = PALETTE.Text
+	entry.TextXAlignment = Enum.TextXAlignment.Left
+	entry.Text = "  " .. message
+	entry.Parent = killFeed
+	do local _inst = corner(6); _inst.Parent = entry end
+
+	task.delay(4, function()
+		local tween = TweenService:Create(entry, TweenInfo.new(0.6), { BackgroundTransparency = 1, TextTransparency = 1 })
+		tween:Play()
+		tween.Completed:Wait()
+		entry:Destroy()
+	end)
+end)
+
+-- =========================================================================
+-- SHOP
+-- =========================================================================
+local shopGui = Instance.new("ScreenGui")
+shopGui.Name = "ShopGui"
+shopGui.ResetOnSpawn = false
+shopGui.Enabled = false
+shopGui.IgnoreGuiInset = true
+shopGui.Parent = playerGui
+
+local overlay = Instance.new("Frame")
+overlay.Size = UDim2.new(1, 0, 1, 0)
+overlay.BackgroundColor3 = Color3.new(0, 0, 0)
+overlay.BackgroundTransparency = 0.4
+overlay.Parent = shopGui
+
+local shopCard = Instance.new("Frame")
+shopCard.AnchorPoint = Vector2.new(0.5, 0.5)
+shopCard.Position = UDim2.new(0.5, 0, 0.5, 0)
+shopCard.Size = UDim2.new(0, 560, 0, 480)
+shopCard.BackgroundColor3 = PALETTE.Panel
+shopCard.Parent = overlay
+do local _inst = corner(14); _inst.Parent = shopCard end
+do local _inst = stroke(PALETTE.Accent, 2); _inst.Parent = shopCard end
+
+local shopTitle = Instance.new("TextLabel")
+shopTitle.BackgroundTransparency = 1
+shopTitle.Position = UDim2.new(0, 20, 0, 14)
+shopTitle.Size = UDim2.new(1, -40, 0, 32)
+shopTitle.Font = Enum.Font.GothamBold
+shopTitle.TextSize = 24
+shopTitle.TextXAlignment = Enum.TextXAlignment.Left
+shopTitle.TextColor3 = PALETTE.Text
+shopTitle.Text = "🍔 Food Shooter Shop"
+shopTitle.Parent = shopCard
+
+local closeButton = Instance.new("TextButton")
+closeButton.AnchorPoint = Vector2.new(1, 0)
+closeButton.Position = UDim2.new(1, -14, 0, 14)
+closeButton.Size = UDim2.new(0, 32, 0, 32)
+closeButton.BackgroundColor3 = PALETTE.PanelLight
+closeButton.Font = Enum.Font.GothamBold
+closeButton.TextSize = 18
+closeButton.TextColor3 = PALETTE.Text
+closeButton.Text = "X"
+closeButton.Parent = shopCard
+do local _inst = corner(8); _inst.Parent = closeButton end
+
+local scroller = Instance.new("ScrollingFrame")
+scroller.Position = UDim2.new(0, 16, 0, 56)
+scroller.Size = UDim2.new(1, -32, 1, -72)
+scroller.BackgroundTransparency = 1
+scroller.BorderSizePixel = 0
+scroller.ScrollBarThickness = 6
+scroller.CanvasSize = UDim2.new(0, 0, 0, 0)
+scroller.AutomaticCanvasSize = Enum.AutomaticSize.Y
+scroller.Parent = shopCard
+
+local listLayout = Instance.new("UIListLayout")
+listLayout.SortOrder = Enum.SortOrder.LayoutOrder
+listLayout.Padding = UDim.new(0, 8)
+listLayout.Parent = scroller
+
+local function sectionHeader(text: string, order: number)
+	local header = Instance.new("TextLabel")
+	header.LayoutOrder = order
+	header.BackgroundTransparency = 1
+	header.Size = UDim2.new(1, 0, 0, 24)
+	header.Font = Enum.Font.GothamBold
+	header.TextSize = 16
+	header.TextXAlignment = Enum.TextXAlignment.Left
+	header.TextColor3 = PALETTE.AccentAlt
+	header.Text = text
+	header.Parent = scroller
+end
+
+local function shopRow(order: number, title: string, subtitle: string, buttonText: string, onClick: () -> ())
+	local row = Instance.new("Frame")
+	row.LayoutOrder = order
+	row.Size = UDim2.new(1, 0, 0, 56)
+	row.BackgroundColor3 = PALETTE.PanelLight
+	row.Parent = scroller
+	do local _inst = corner(8); _inst.Parent = row end
+
+	local nameLabel = Instance.new("TextLabel")
+	nameLabel.BackgroundTransparency = 1
+	nameLabel.Position = UDim2.new(0, 14, 0, 6)
+	nameLabel.Size = UDim2.new(1, -140, 0, 22)
+	nameLabel.Font = Enum.Font.GothamBold
+	nameLabel.TextSize = 16
+	nameLabel.TextXAlignment = Enum.TextXAlignment.Left
+	nameLabel.TextColor3 = PALETTE.Text
+	nameLabel.Text = title
+	nameLabel.Parent = row
+
+	local subLabel = Instance.new("TextLabel")
+	subLabel.BackgroundTransparency = 1
+	subLabel.Position = UDim2.new(0, 14, 0, 28)
+	subLabel.Size = UDim2.new(1, -140, 0, 22)
+	subLabel.Font = Enum.Font.Gotham
+	subLabel.TextSize = 13
+	subLabel.TextXAlignment = Enum.TextXAlignment.Left
+	subLabel.TextColor3 = PALETTE.SubText
+	subLabel.Text = subtitle
+	subLabel.Parent = row
+
+	local button = Instance.new("TextButton")
+	button.AnchorPoint = Vector2.new(1, 0.5)
+	button.Position = UDim2.new(1, -12, 0.5, 0)
+	button.Size = UDim2.new(0, 110, 0, 36)
+	button.BackgroundColor3 = PALETTE.Accent
+	button.Font = Enum.Font.GothamBold
+	button.TextSize = 14
+	button.TextColor3 = PALETTE.Text
+	button.Text = buttonText
+	button.Parent = row
+	do local _inst = corner(8); _inst.Parent = button end
+	button.MouseButton1Click:Connect(onClick)
+	return row, button
+end
+
+-- Weapons (Cash purchases)
+sectionHeader("WEAPONS (earned Cash)", 1)
+local order = 2
+for _, weaponKey in ipairs(Config.WeaponOrder) do
+	local cfg = Config.Weapons[weaponKey]
+	local priceText = cfg.Price <= 0 and "Starter weapon" or ("$" .. cfg.Price .. " Cash")
+	shopRow(order, cfg.DisplayName, priceText, cfg.Price <= 0 and "Owned" or "Buy", function()
+		if cfg.Price > 0 then
+			BuyShopItem:FireServer(weaponKey)
+		end
+	end)
+	order += 1
+end
+
+-- Gamepasses (Robux)
+sectionHeader("GAME PASSES (Robux)", order)
+order += 1
+for _, pass in pairs(Config.Gamepasses) do
+	local configured = pass.Id ~= 0
+	shopRow(order, pass.Name, pass.Description, configured and "Buy" or "Coming soon", function()
+		if configured then
+			MarketplaceService:PromptGamePassPurchase(player, pass.Id)
+		end
+	end)
+	order += 1
+end
+
+-- Developer products (Robux, consumable Cash packs)
+sectionHeader("CASH PACKS (Robux)", order)
+order += 1
+for _, prod in pairs(Config.DeveloperProducts) do
+	local configured = prod.Id ~= 0
+	shopRow(order, prod.Name, "One-time Cash boost", configured and "Buy" or "Coming soon", function()
+		if configured then
+			MarketplaceService:PromptProductPurchase(player, prod.Id)
+		end
+	end)
+	order += 1
+end
+
+local shopOpen = false
+local function setShopOpen(open: boolean)
+	shopOpen = open
+	shopGui.Enabled = open
+end
+
+closeButton.MouseButton1Click:Connect(function()
+	setShopOpen(false)
+end)
+
+ShopToggleRequested.Event:Connect(function()
+	setShopOpen(not shopOpen)
+end)
+]]></ProtectedString>
+</Properties>
+</Item>
+</Item>
+</Item>
+</roblox>

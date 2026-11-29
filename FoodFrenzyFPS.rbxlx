@@ -1,0 +1,5351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<roblox version="4">
+  
+  
+  <Item class="Workspace" referent="RBX1">
+    
+    
+    <Properties>
+      
+      
+      <string name="Name">Workspace</string>
+      
+    
+    </Properties>
+    
+    
+    <Item class="Part" referent="RBX2">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">ArenaFloor</string>
+        
+        
+        <bool name="Anchored">true</bool>
+        
+        
+        <CoordinateFrame name="CFrame">&lt;X&gt;0&lt;/X&gt;&lt;Y&gt;0&lt;/Y&gt;&lt;Z&gt;0&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+        
+        
+        <Vector3 name="Size">&lt;X&gt;220&lt;/X&gt;&lt;Y&gt;1&lt;/Y&gt;&lt;Z&gt;220&lt;/Z&gt;</Vector3>
+        
+        
+        <BrickColor name="BrickColor">Bright green</BrickColor>
+        
+        
+        <token name="Material">SmoothPlastic</token>
+        
+        
+        <float name="Transparency">0</float>
+        
+        
+        <bool name="CanCollide">true</bool>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Part" referent="RBX3">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">CentralFoodCourt</string>
+        
+        
+        <bool name="Anchored">true</bool>
+        
+        
+        <CoordinateFrame name="CFrame">&lt;X&gt;0&lt;/X&gt;&lt;Y&gt;8&lt;/Y&gt;&lt;Z&gt;0&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+        
+        
+        <Vector3 name="Size">&lt;X&gt;32&lt;/X&gt;&lt;Y&gt;16&lt;/Y&gt;&lt;Z&gt;32&lt;/Z&gt;</Vector3>
+        
+        
+        <BrickColor name="BrickColor">Bright orange</BrickColor>
+        
+        
+        <token name="Material">SmoothPlastic</token>
+        
+        
+        <float name="Transparency">0</float>
+        
+        
+        <bool name="CanCollide">true</bool>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Part" referent="RBX4">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">BurgerCoverA</string>
+        
+        
+        <bool name="Anchored">true</bool>
+        
+        
+        <CoordinateFrame name="CFrame">&lt;X&gt;-35&lt;/X&gt;&lt;Y&gt;3&lt;/Y&gt;&lt;Z&gt;-25&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+        
+        
+        <Vector3 name="Size">&lt;X&gt;18&lt;/X&gt;&lt;Y&gt;6&lt;/Y&gt;&lt;Z&gt;8&lt;/Z&gt;</Vector3>
+        
+        
+        <BrickColor name="BrickColor">Bright yellow</BrickColor>
+        
+        
+        <token name="Material">SmoothPlastic</token>
+        
+        
+        <float name="Transparency">0</float>
+        
+        
+        <bool name="CanCollide">true</bool>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Part" referent="RBX5">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">BurgerCoverB</string>
+        
+        
+        <bool name="Anchored">true</bool>
+        
+        
+        <CoordinateFrame name="CFrame">&lt;X&gt;35&lt;/X&gt;&lt;Y&gt;3&lt;/Y&gt;&lt;Z&gt;25&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+        
+        
+        <Vector3 name="Size">&lt;X&gt;18&lt;/X&gt;&lt;Y&gt;6&lt;/Y&gt;&lt;Z&gt;8&lt;/Z&gt;</Vector3>
+        
+        
+        <BrickColor name="BrickColor">Bright yellow</BrickColor>
+        
+        
+        <token name="Material">SmoothPlastic</token>
+        
+        
+        <float name="Transparency">0</float>
+        
+        
+        <bool name="CanCollide">true</bool>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Part" referent="RBX6">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">PizzaTowerA</string>
+        
+        
+        <bool name="Anchored">true</bool>
+        
+        
+        <CoordinateFrame name="CFrame">&lt;X&gt;-55&lt;/X&gt;&lt;Y&gt;10&lt;/Y&gt;&lt;Z&gt;45&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+        
+        
+        <Vector3 name="Size">&lt;X&gt;12&lt;/X&gt;&lt;Y&gt;20&lt;/Y&gt;&lt;Z&gt;12&lt;/Z&gt;</Vector3>
+        
+        
+        <BrickColor name="BrickColor">Bright red</BrickColor>
+        
+        
+        <token name="Material">SmoothPlastic</token>
+        
+        
+        <float name="Transparency">0</float>
+        
+        
+        <bool name="CanCollide">true</bool>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Part" referent="RBX7">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">PizzaTowerB</string>
+        
+        
+        <bool name="Anchored">true</bool>
+        
+        
+        <CoordinateFrame name="CFrame">&lt;X&gt;55&lt;/X&gt;&lt;Y&gt;10&lt;/Y&gt;&lt;Z&gt;-45&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+        
+        
+        <Vector3 name="Size">&lt;X&gt;12&lt;/X&gt;&lt;Y&gt;20&lt;/Y&gt;&lt;Z&gt;12&lt;/Z&gt;</Vector3>
+        
+        
+        <BrickColor name="BrickColor">Bright red</BrickColor>
+        
+        
+        <token name="Material">SmoothPlastic</token>
+        
+        
+        <float name="Transparency">0</float>
+        
+        
+        <bool name="CanCollide">true</bool>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Part" referent="RBX8">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">LaneDividerA</string>
+        
+        
+        <bool name="Anchored">true</bool>
+        
+        
+        <CoordinateFrame name="CFrame">&lt;X&gt;0&lt;/X&gt;&lt;Y&gt;2&lt;/Y&gt;&lt;Z&gt;-65&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+        
+        
+        <Vector3 name="Size">&lt;X&gt;150&lt;/X&gt;&lt;Y&gt;4&lt;/Y&gt;&lt;Z&gt;3&lt;/Z&gt;</Vector3>
+        
+        
+        <BrickColor name="BrickColor">Bright blue</BrickColor>
+        
+        
+        <token name="Material">SmoothPlastic</token>
+        
+        
+        <float name="Transparency">0</float>
+        
+        
+        <bool name="CanCollide">true</bool>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Part" referent="RBX9">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">LaneDividerB</string>
+        
+        
+        <bool name="Anchored">true</bool>
+        
+        
+        <CoordinateFrame name="CFrame">&lt;X&gt;0&lt;/X&gt;&lt;Y&gt;2&lt;/Y&gt;&lt;Z&gt;65&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+        
+        
+        <Vector3 name="Size">&lt;X&gt;150&lt;/X&gt;&lt;Y&gt;4&lt;/Y&gt;&lt;Z&gt;3&lt;/Z&gt;</Vector3>
+        
+        
+        <BrickColor name="BrickColor">Bright blue</BrickColor>
+        
+        
+        <token name="Material">SmoothPlastic</token>
+        
+        
+        <float name="Transparency">0</float>
+        
+        
+        <bool name="CanCollide">true</bool>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Part" referent="RBX10">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">SideWallA</string>
+        
+        
+        <bool name="Anchored">true</bool>
+        
+        
+        <CoordinateFrame name="CFrame">&lt;X&gt;-108&lt;/X&gt;&lt;Y&gt;12&lt;/Y&gt;&lt;Z&gt;0&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+        
+        
+        <Vector3 name="Size">&lt;X&gt;4&lt;/X&gt;&lt;Y&gt;24&lt;/Y&gt;&lt;Z&gt;220&lt;/Z&gt;</Vector3>
+        
+        
+        <BrickColor name="BrickColor">Bright blue</BrickColor>
+        
+        
+        <token name="Material">SmoothPlastic</token>
+        
+        
+        <float name="Transparency">0</float>
+        
+        
+        <bool name="CanCollide">true</bool>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Part" referent="RBX11">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">SideWallB</string>
+        
+        
+        <bool name="Anchored">true</bool>
+        
+        
+        <CoordinateFrame name="CFrame">&lt;X&gt;108&lt;/X&gt;&lt;Y&gt;12&lt;/Y&gt;&lt;Z&gt;0&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+        
+        
+        <Vector3 name="Size">&lt;X&gt;4&lt;/X&gt;&lt;Y&gt;24&lt;/Y&gt;&lt;Z&gt;220&lt;/Z&gt;</Vector3>
+        
+        
+        <BrickColor name="BrickColor">Bright blue</BrickColor>
+        
+        
+        <token name="Material">SmoothPlastic</token>
+        
+        
+        <float name="Transparency">0</float>
+        
+        
+        <bool name="CanCollide">true</bool>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Part" referent="RBX12">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">BackWallA</string>
+        
+        
+        <bool name="Anchored">true</bool>
+        
+        
+        <CoordinateFrame name="CFrame">&lt;X&gt;0&lt;/X&gt;&lt;Y&gt;12&lt;/Y&gt;&lt;Z&gt;-108&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+        
+        
+        <Vector3 name="Size">&lt;X&gt;220&lt;/X&gt;&lt;Y&gt;24&lt;/Y&gt;&lt;Z&gt;4&lt;/Z&gt;</Vector3>
+        
+        
+        <BrickColor name="BrickColor">Bright blue</BrickColor>
+        
+        
+        <token name="Material">SmoothPlastic</token>
+        
+        
+        <float name="Transparency">0</float>
+        
+        
+        <bool name="CanCollide">true</bool>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Part" referent="RBX13">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">BackWallB</string>
+        
+        
+        <bool name="Anchored">true</bool>
+        
+        
+        <CoordinateFrame name="CFrame">&lt;X&gt;0&lt;/X&gt;&lt;Y&gt;12&lt;/Y&gt;&lt;Z&gt;108&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+        
+        
+        <Vector3 name="Size">&lt;X&gt;220&lt;/X&gt;&lt;Y&gt;24&lt;/Y&gt;&lt;Z&gt;4&lt;/Z&gt;</Vector3>
+        
+        
+        <BrickColor name="BrickColor">Bright blue</BrickColor>
+        
+        
+        <token name="Material">SmoothPlastic</token>
+        
+        
+        <float name="Transparency">0</float>
+        
+        
+        <bool name="CanCollide">true</bool>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="SpawnLocation" referent="RBX14">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">FoodFightSpawn</string>
+        
+        
+        <CoordinateFrame name="CFrame">&lt;X&gt;-75&lt;/X&gt;&lt;Y&gt;2&lt;/Y&gt;&lt;Z&gt;-75&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+        
+        
+        <Vector3 name="Size">&lt;X&gt;8&lt;/X&gt;&lt;Y&gt;1&lt;/Y&gt;&lt;Z&gt;8&lt;/Z&gt;</Vector3>
+        
+        
+        <bool name="Anchored">true</bool>
+        
+        
+        <bool name="Neutral">true</bool>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+  
+  </Item>
+  
+  
+  <Item class="Lighting" referent="RBX15">
+    
+    
+    <Properties>
+      
+      
+      <string name="Name">Lighting</string>
+      
+      
+      <token name="Technology">Future</token>
+      
+      
+      <float name="Brightness">2.2</float>
+      
+      
+      <Color3 name="Ambient">&lt;R&gt;0.72&lt;/R&gt;&lt;G&gt;0.72&lt;/G&gt;&lt;B&gt;0.82&lt;/B&gt;</Color3>
+      
+      
+      <Color3 name="OutdoorAmbient">&lt;R&gt;0.85&lt;/R&gt;&lt;G&gt;0.85&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+      
+      
+      <float name="ClockTime">14</float>
+      
+    
+    </Properties>
+    
+    
+    <Item class="Atmosphere" referent="RBX16">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">FoodAtmosphere</string>
+        
+        
+        <float name="Density">0.22</float>
+        
+        
+        <float name="Offset">0.15</float>
+        
+        
+        <Color3 name="Color">&lt;R&gt;1&lt;/R&gt;&lt;G&gt;0.78&lt;/G&gt;&lt;B&gt;0.55&lt;/B&gt;</Color3>
+        
+        
+        <Color3 name="Decay">&lt;R&gt;0.45&lt;/R&gt;&lt;G&gt;0.65&lt;/G&gt;&lt;B&gt;1&lt;/B&gt;</Color3>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="BloomEffect" referent="RBX17">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">CartoonBloom</string>
+        
+        
+        <float name="Intensity">0.25</float>
+        
+        
+        <float name="Size">24</float>
+        
+        
+        <float name="Threshold">1.2</float>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="ColorCorrectionEffect" referent="RBX18">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">FoodColorGrade</string>
+        
+        
+        <float name="Brightness">0.04</float>
+        
+        
+        <float name="Contrast">0.12</float>
+        
+        
+        <float name="Saturation">0.18</float>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+  
+  </Item>
+  
+  
+  <Item class="ReplicatedStorage" referent="RBX19">
+    
+    
+    <Properties>
+      
+      
+      <string name="Name">ReplicatedStorage</string>
+      
+    
+    </Properties>
+    
+    
+    <Item class="Folder" referent="RBX20">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">Shared</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX21">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">Modules</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX22">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">Configurations</string>
+        
+      
+      </Properties>
+      
+      
+      <Item class="ModuleScript" referent="RBX37">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">WeaponConfig</string>
+          
+          
+          <ProtectedString name="Source">
+return {
+    PizzaLauncher = {DisplayName="Pizza Launcher", Damage=28, FireRate=0.85, Magazine=4, ReloadTime=2.2, ProjectileSpeed=105, ProjectileSize=Vector3.new(2.2,0.35,2.2), ProjectileColor=Color3.fromRGB(255,170,45), SplashRadius=0},
+    BurgerBlaster = {DisplayName="Burger Blaster", Damage=18, FireRate=0.42, Magazine=8, ReloadTime=2.0, ProjectileSpeed=125, ProjectileSize=Vector3.new(1.5,1.1,1.5), ProjectileColor=Color3.fromRGB(190,110,45), SplashRadius=0},
+    SodaPistol = {DisplayName="Soda Pistol", Damage=12, FireRate=0.22, Magazine=12, ReloadTime=1.5, ProjectileSpeed=150, ProjectileSize=Vector3.new(0.7,0.7,0.7), ProjectileColor=Color3.fromRGB(80,210,255), SplashRadius=0},
+}
+</ProtectedString>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+      
+      <Item class="ModuleScript" referent="RBX38">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">GamepassCatalog</string>
+          
+          
+          <ProtectedString name="Source">return {
+ {Name="VIP Food Club",Description="VIP title, nameplate, lobby access and cosmetic rewards.",Benefits={"VIP title","Special nameplate","Exclusive lobby area","Cosmetic rewards"}},
+ {Name="Golden Chef",Description="A golden chef appearance and matching cosmetic effects.",Benefits={"Golden chef skin","Golden cosmetic effects","Profile decoration"}},
+ {Name="Extra Loadout Slots",Description="Save additional weapon loadouts.",Benefits={"Additional loadout slots"}},
+ {Name="Food Collector",Description="An exclusive food-themed cosmetic collection.",Benefits={"Cosmetic collection"}},
+ {Name="Finisher Bundle",Description="Unlock a bundle of food-themed finishers.",Benefits={"Exclusive finisher animations"}},
+ {Name="Cartoon Effects Pack",Description="Equip additional cosmetic projectile and elimination effects.",Benefits={"Cosmetic effects"}},
+ {Name="Premium Character Pack",Description="Unlock premium character appearances.",Benefits={"Exclusive character appearances"}},
+ {Name="Double XP",Description="Earn experience at an increased rate.",Benefits={"Increased XP gain"}},
+ {Name="Extra Cosmetic Slots",Description="Save additional cosmetic combinations.",Benefits={"Additional cosmetic slots"}},
+ {Name="VIP Bundle",Description="A bundle of VIP cosmetics and profile styling.",Benefits={"VIP cosmetics","Profile styling","Lobby decorations"}},
+}</ProtectedString>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX23">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">Remotes</string>
+        
+      
+      </Properties>
+      
+      
+      <Item class="RemoteEvent" referent="RBX30">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">FireFoodWeapon</string>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+      
+      <Item class="RemoteEvent" referent="RBX31">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">ReloadFoodWeapon</string>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+      
+      <Item class="RemoteEvent" referent="RBX32">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">EquipCosmetic</string>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+      
+      <Item class="RemoteEvent" referent="RBX33">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">PurchaseItem</string>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+      
+      <Item class="RemoteEvent" referent="RBX34">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">SelectCharacter</string>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+      
+      <Item class="RemoteEvent" referent="RBX35">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">SelectFinisher</string>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+      
+      <Item class="RemoteEvent" referent="RBX36">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">CombatFeedback</string>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX24">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">WeaponAssets</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX25">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">ViewmodelAssets</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX26">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">CharacterAssets</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX27">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">AnimationAssets</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX28">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">Effects</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX29">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">UIAssets</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+  
+  </Item>
+  
+  
+  <Item class="ServerScriptService" referent="RBX39">
+    
+    
+    <Properties>
+      
+      
+      <string name="Name">ServerScriptService</string>
+      
+    
+    </Properties>
+    
+    
+    <Item class="Folder" referent="RBX40">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">Server</string>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Script" referent="RBX53">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">FoodFrenzyBootstrap</string>
+          
+          
+          <ProtectedString name="Source">
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local config = require(ReplicatedStorage.Configurations:WaitForChild("WeaponConfig"))
+
+Players.CharacterAutoLoads = true
+
+local profiles = {}
+local function setupPlayer(player)
+    player:SetAttribute("Coins", 500)
+    player:SetAttribute("Gems", 0)
+    player:SetAttribute("Level", 1)
+    player:SetAttribute("XP", 0)
+    player:SetAttribute("SelectedCharacter", "Chef")
+    player:SetAttribute("SelectedWeapon", "PizzaLauncher")
+    profiles[player] = {ammo = {}}
+    for id, data in pairs(config) do profiles[player].ammo[id] = data.Magazine end
+end
+Players.PlayerAdded:Connect(setupPlayer)
+Players.PlayerRemoving:Connect(function(player) profiles[player] = nil end)
+
+local lastShot = {}
+remotes.FireFoodWeapon.OnServerEvent:Connect(function(player, weaponId, origin, direction)
+    if typeof(weaponId) ~= "string" or typeof(origin) ~= "Vector3" or typeof(direction) ~= "Vector3" then return end
+    local data = config[weaponId]
+    if not data or player:GetAttribute("SelectedWeapon") ~= weaponId then return end
+    local char = player.Character
+    local root = char and char:FindFirstChild("HumanoidRootPart")
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    if not root or not hum or hum.Health &lt;= 0 then return end
+    if (origin - root.Position).Magnitude &gt; 12 then return end
+    local now = os.clock()
+    lastShot[player] = lastShot[player] or 0
+    if now - lastShot[player] &lt; data.FireRate * 0.85 then return end
+    lastShot[player] = now
+    profiles[player] = profiles[player] or {ammo={}}
+    local ammo = profiles[player].ammo
+    ammo[weaponId] = ammo[weaponId] or data.Magazine
+    if ammo[weaponId] &lt;= 0 then return end
+    ammo[weaponId] -= 1
+
+    local params = RaycastParams.new()
+    params.FilterType = Enum.RaycastFilterType.Exclude
+    params.FilterDescendantsInstances = {char}
+    local result = workspace:Raycast(origin, direction.Unit * data.ProjectileSpeed, params)
+    if result then
+        local model = result.Instance:FindFirstAncestorOfClass("Model")
+        local targetHum = model and model:FindFirstChildOfClass("Humanoid")
+        if targetHum and model ~= char and targetHum.Health &gt; 0 then
+            targetHum:TakeDamage(data.Damage)
+        end
+        local splat = Instance.new("Part")
+        splat.Name = "FoodImpact"
+        splat.Shape = Enum.PartType.Ball
+        splat.Size = data.ProjectileSize
+        splat.Color = data.ProjectileColor
+        splat.Material = Enum.Material.Neon
+        splat.Anchored = true
+        splat.CanCollide = false
+        splat.CFrame = CFrame.new(result.Position)
+        splat.Parent = workspace
+        game:GetService("Debris"):AddItem(splat, 0.35)
+    end
+    remotes.CombatFeedback:FireClient(player, "Ammo", ammo[weaponId], data.Magazine)
+end)
+
+remotes.ReloadFoodWeapon.OnServerEvent:Connect(function(player, weaponId)
+    local data = config[weaponId]
+    local profile = profiles[player]
+    if not data or not profile or player:GetAttribute("SelectedWeapon") ~= weaponId then return end
+    task.wait(data.ReloadTime)
+    if profiles[player] then
+        profiles[player].ammo[weaponId] = data.Magazine
+        remotes.CombatFeedback:FireClient(player, "Ammo", data.Magazine, data.Magazine)
+    end
+end)
+</ProtectedString>
+          
+          
+          <bool name="Disabled">false</bool>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX41">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">WeaponService</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX42">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">ProjectileService</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX43">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">CombatService</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX44">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">MatchService</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX45">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">PlayerDataService</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX46">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">ShopService</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX47">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">CharacterService</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX48">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">FinisherService</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX49">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">SafeZoneService</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX50">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">ProgressionService</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX51">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">SecurityService</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX52">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">GamepassService</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+  
+  </Item>
+  
+  
+  <Item class="StarterPlayer" referent="RBX54">
+    
+    
+    <Properties>
+      
+      
+      <string name="Name">StarterPlayer</string>
+      
+    
+    </Properties>
+    
+    
+    <Item class="StarterPlayerScripts" referent="RBX55">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">StarterPlayerScripts</string>
+        
+      
+      </Properties>
+      
+      
+      <Item class="LocalScript" referent="RBX56">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">FoodWeaponController</string>
+          
+          
+          <ProtectedString name="Source">
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local player = Players.LocalPlayer
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local config = require(ReplicatedStorage.Configurations:WaitForChild("WeaponConfig"))
+local weaponId = "PizzaLauncher"
+local ammo, maxAmmo = config[weaponId].Magazine, config[weaponId].Magazine
+local reloading = false
+local camera = workspace.CurrentCamera
+player.CameraMode = Enum.CameraMode.LockFirstPerson
+
+local function fire()
+    if reloading or ammo &lt;= 0 then return end
+    local origin = camera.CFrame.Position
+    remotes.FireFoodWeapon:FireServer(weaponId, origin, camera.CFrame.LookVector)
+end
+local function reload()
+    if reloading or ammo &gt;= maxAmmo then return end
+    reloading = true
+    remotes.ReloadFoodWeapon:FireServer(weaponId)
+    task.delay(config[weaponId].ReloadTime, function() reloading = false end)
+end
+UIS.InputBegan:Connect(function(input, processed)
+    if processed then return end
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then fire()
+    elseif input.KeyCode == Enum.KeyCode.R then reload() end
+end)
+remotes.CombatFeedback.OnClientEvent:Connect(function(kind, current, maximum)
+    if kind == "Ammo" then ammo, maxAmmo = current, maximum end
+end)
+</ProtectedString>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+  
+  </Item>
+  
+  
+  <Item class="StarterGui" referent="RBX57">
+    
+    
+    <Properties>
+      
+      
+      <string name="Name">StarterGui</string>
+      
+    
+    </Properties>
+    
+    
+    <Item class="ScreenGui" referent="RBX58">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">MainMenuGui</string>
+        
+        
+        <int name="DisplayOrder">10</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX59">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">MainPanel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.05&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.08&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.38&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.78&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.12</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX60">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Logo</string>
+            
+            
+            <string name="Text">FOOD FRENZY</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.05&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.18&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">32</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX61">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Tagline</string>
+            
+            
+            <string name="Text">CARTOON FOOD WARFARE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.08&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.24&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.84&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.08&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">14</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX62">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">PlayButton</string>
+            
+            
+            <string name="Text">PLAY</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.12&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.36&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.76&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.075&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">18</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX63">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">ShopGuiButton</string>
+            
+            
+            <string name="Text">SHOP</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.12&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.45499999999999996&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.76&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.075&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">18</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX64">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">LoadoutGuiButton</string>
+            
+            
+            <string name="Text">LOADOUT</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.12&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.55&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.76&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.075&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">18</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX65">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CharacterShopGuiButton</string>
+            
+            
+            <string name="Text">CHARACTERS</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.12&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.645&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.76&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.075&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">18</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX66">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">GamepassShopGuiButton</string>
+            
+            
+            <string name="Text">GAMEPASSES</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.12&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.74&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.76&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.075&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">18</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX67">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">SettingsGuiButton</string>
+            
+            
+            <string name="Text">SETTINGS</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.12&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.835&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.76&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.075&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">18</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX68">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">InGameHUD</string>
+        
+        
+        <int name="DisplayOrder">11</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="TextLabel" referent="RBX69">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Crosshair</string>
+          
+          
+          <string name="Text">+ </string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.49&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.47&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.02&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.06&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+          
+          
+          <token name="Font">GothamBlack</token>
+          
+          
+          <int name="TextSize">24</int>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+          
+          <bool name="TextWrapped">true</bool>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+      
+      <Item class="TextLabel" referent="RBX70">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">WeaponLabel</string>
+          
+          
+          <string name="Text">PIZZA LAUNCHER</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.02&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.88&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.25&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.06&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+          
+          
+          <token name="Font">GothamBold</token>
+          
+          
+          <int name="TextSize">18</int>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+          
+          <bool name="TextWrapped">true</bool>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+      
+      <Item class="TextLabel" referent="RBX71">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">AmmoLabel</string>
+          
+          
+          <string name="Text">4 / 4</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.82&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.88&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.15&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.06&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+          
+          
+          <token name="Font">GothamBold</token>
+          
+          
+          <int name="TextSize">20</int>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+          
+          <bool name="TextWrapped">true</bool>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX72">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">ShopGui</string>
+        
+        
+        <int name="DisplayOrder">12</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX73">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX74">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text"> SHOP</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX75">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX76">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX77">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">WeaponShopGui</string>
+        
+        
+        <int name="DisplayOrder">13</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX78">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX79">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">WEAPON SHOP</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX80">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX81">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX82">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">SkinShopGui</string>
+        
+        
+        <int name="DisplayOrder">14</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX83">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX84">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">SKIN SHOP</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX85">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX86">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX87">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">CharacterShopGui</string>
+        
+        
+        <int name="DisplayOrder">15</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX88">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX89">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">CHARACTER SHOP</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX90">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX91">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX92">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">GamepassShopGui</string>
+        
+        
+        <int name="DisplayOrder">16</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX93">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX94">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">GAMEPASS SHOP</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX95">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX96">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX97">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">InventoryGui</string>
+        
+        
+        <int name="DisplayOrder">17</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX98">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX99">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">INVENTORY</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX100">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX101">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX102">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">LoadoutGui</string>
+        
+        
+        <int name="DisplayOrder">18</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX103">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX104">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">LOADOUT</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX105">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX106">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX107">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">FinisherGui</string>
+        
+        
+        <int name="DisplayOrder">19</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX108">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX109">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">FINISHER</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX110">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX111">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX112">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">SettingsGui</string>
+        
+        
+        <int name="DisplayOrder">20</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX113">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX114">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">SETTINGS</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX115">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX116">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX117">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">ScoreboardGui</string>
+        
+        
+        <int name="DisplayOrder">21</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX118">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX119">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">SCOREBOARD</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX120">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX121">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX122">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">MatchResultsGui</string>
+        
+        
+        <int name="DisplayOrder">22</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX123">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX124">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">MATCHRESULTS</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX125">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX126">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX127">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">DailyRewardsGui</string>
+        
+        
+        <int name="DisplayOrder">23</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX128">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX129">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">DAILYREWARDS</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX130">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX131">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX132">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">QuestGui</string>
+        
+        
+        <int name="DisplayOrder">24</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX133">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX134">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">QUEST</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX135">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX136">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX137">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">CollectionGui</string>
+        
+        
+        <int name="DisplayOrder">25</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX138">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX139">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">COLLECTION</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX140">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX141">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX142">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">NotificationGui</string>
+        
+        
+        <int name="DisplayOrder">26</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX143">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX144">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">NOTIFICATION</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX145">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX146">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX147">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">SafeZoneGui</string>
+        
+        
+        <int name="DisplayOrder">27</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX148">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX149">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">SAFEZONE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX150">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX151">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX152">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">TutorialGui</string>
+        
+        
+        <int name="DisplayOrder">28</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX153">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX154">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">TUTORIAL</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX155">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX156">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+    
+    <Item class="ScreenGui" referent="RBX157">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">SpectatorGui</string>
+        
+        
+        <int name="DisplayOrder">29</int>
+        
+        
+        <bool name="ResetOnSpawn">false</bool>
+        
+        
+        <bool name="IgnoreGuiInset">true</bool>
+        
+        
+        <bool name="Enabled">true</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Frame" referent="RBX158">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Panel</string>
+          
+          
+          <UDim2 name="Position">&lt;XS&gt;0.2&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.15&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <UDim2 name="Size">&lt;XS&gt;0.6&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.7&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+          
+          
+          <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+          
+          
+          <float name="BackgroundTransparency">0.08</float>
+          
+          
+          <bool name="BorderSizePixel">0</bool>
+          
+        
+        </Properties>
+        
+        
+        <Item class="TextLabel" referent="RBX159">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Title</string>
+            
+            
+            <string name="Text">SPECTATOR</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.04&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.03&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.92&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.12&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.8&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBlack</token>
+            
+            
+            <int name="TextSize">24</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextLabel" referent="RBX160">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">Info</string>
+            
+            
+            <string name="Text">Food Frenzy collection and customization menu.</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.06&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.2&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.88&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.16&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;0.0667&lt;/R&gt;&lt;G&gt;0.0667&lt;/G&gt;&lt;B&gt;0.0667&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">Gotham</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+        
+        <Item class="TextButton" referent="RBX161">
+          
+          
+          <Properties>
+            
+            
+            <string name="Name">CloseButton</string>
+            
+            
+            <string name="Text">CLOSE</string>
+            
+            
+            <UDim2 name="Position">&lt;XS&gt;0.72&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.84&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <UDim2 name="Size">&lt;XS&gt;0.22&lt;/XS&gt;&lt;XO&gt;0&lt;/XO&gt;&lt;YS&gt;0.1&lt;/YS&gt;&lt;YO&gt;0&lt;/YO&gt;</UDim2>
+            
+            
+            <Color3 name="BackgroundColor3">&lt;R&gt;1.0&lt;/R&gt;&lt;G&gt;0.45&lt;/G&gt;&lt;B&gt;0.0&lt;/B&gt;</Color3>
+            
+            
+            <Color3 name="TextColor3">&lt;R&gt;0.95&lt;/R&gt;&lt;G&gt;0.95&lt;/G&gt;&lt;B&gt;0.95&lt;/B&gt;</Color3>
+            
+            
+            <token name="Font">GothamBold</token>
+            
+            
+            <int name="TextSize">16</int>
+            
+            
+            <bool name="BorderSizePixel">0</bool>
+            
+            
+            <bool name="TextWrapped">true</bool>
+            
+          
+          </Properties>
+          
+        
+        </Item>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+  
+  </Item>
+  
+  
+  <Item class="StarterPack" referent="RBX162">
+    
+    
+    <Properties>
+      
+      
+      <string name="Name">StarterPack</string>
+      
+    
+    </Properties>
+    
+    
+    <Item class="Tool" referent="RBX163">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">Pizza Launcher</string>
+        
+        
+        <bool name="RequiresHandle">true</bool>
+        
+        
+        <bool name="CanBeDropped">false</bool>
+        
+      
+      </Properties>
+      
+      
+      <Item class="Part" referent="RBX164">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">Handle</string>
+          
+          
+          <bool name="Anchored">false</bool>
+          
+          
+          <CoordinateFrame name="CFrame">&lt;X&gt;0&lt;/X&gt;&lt;Y&gt;0&lt;/Y&gt;&lt;Z&gt;0&lt;/Z&gt;&lt;R00&gt;1&lt;/R00&gt;&lt;R01&gt;0&lt;/R01&gt;&lt;R02&gt;0&lt;/R02&gt;&lt;R10&gt;0&lt;/R10&gt;&lt;R11&gt;1&lt;/R11&gt;&lt;R12&gt;0&lt;/R12&gt;&lt;R20&gt;0&lt;/R20&gt;&lt;R21&gt;0&lt;/R21&gt;&lt;R22&gt;1&lt;/R22&gt;</CoordinateFrame>
+          
+          
+          <Vector3 name="Size">&lt;X&gt;1&lt;/X&gt;&lt;Y&gt;1&lt;/Y&gt;&lt;Z&gt;2&lt;/Z&gt;</Vector3>
+          
+          
+          <BrickColor name="BrickColor">Bright orange</BrickColor>
+          
+          
+          <token name="Material">SmoothPlastic</token>
+          
+          
+          <float name="Transparency">0</float>
+          
+          
+          <bool name="CanCollide">true</bool>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+      
+      <Item class="LocalScript" referent="RBX165">
+        
+        
+        <Properties>
+          
+          
+          <string name="Name">ToolClient</string>
+          
+          
+          <ProtectedString name="Source">local tool=script.Parent
+tool.Activated:Connect(function()
+    local player=game.Players.LocalPlayer
+    local camera=workspace.CurrentCamera
+    game.ReplicatedStorage.Remotes.FireFoodWeapon:FireServer("PizzaLauncher",camera.CFrame.Position,camera.CFrame.LookVector)
+end)</ProtectedString>
+          
+        
+        </Properties>
+        
+      
+      </Item>
+      
+    
+    </Item>
+    
+  
+  </Item>
+  
+  
+  <Item class="Teams" referent="RBX166">
+    
+    
+    <Properties>
+      
+      
+      <string name="Name">Teams</string>
+      
+    
+    </Properties>
+    
+  
+  </Item>
+  
+  
+  <Item class="ServerStorage" referent="RBX167">
+    
+    
+    <Properties>
+      
+      
+      <string name="Name">ServerStorage</string>
+      
+    
+    </Properties>
+    
+    
+    <Item class="Folder" referent="RBX168">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">Weapons</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX169">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">Maps</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX170">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">Characters</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX171">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">NPCs</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+    
+    <Item class="Folder" referent="RBX172">
+      
+      
+      <Properties>
+        
+        
+        <string name="Name">ServerAssets</string>
+        
+      
+      </Properties>
+      
+    
+    </Item>
+    
+  
+  </Item>
+  
+
+</roblox>
